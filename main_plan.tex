@@ -153,7 +153,7 @@ S2 & Multipolar Harmonic Formulation   & Convierte el OPP en un NLP continuo; fi
 S3 & Loss Estimation                   & Pérdidas en función de $\gv$ & p\_con, t\_i, pcond\_final, p\_sw & F2, F3, T1, T2\\
 S4 & OPP Implementation Scheme         & Diseño off-line (problema, multi-start, LUT) y lazo de control & opp\_propuesto & T3\\
 S5 & Real-Time Implementation          & Refinamiento en línea (SQP) & rt\_lin \dots\ rt\_theta & A1, T4\\
-S6 & Simulation and Experimental Results & Evidencia & -- & F4--F10, T5, T6\\
+S6 & Simulation and Experimental Results & Evidencia & -- & F4--F10, T6\\
 S7 & Conclusions                       & Cierre: off-line $\rightarrow$ RT $\rightarrow$ medición & -- & --\\
 \bottomrule
 \end{tabularx}}
@@ -185,7 +185,7 @@ T1 & \texttt{tab:estados\_cond}  & S3.1 & \listo Estados de conducción por pier
 T2 & \texttt{tab:transiciones\_zvs} & S3.2 & \listo Transiciones y ZVS & 1 col.\\
 T3 & \texttt{tab:parametros}     & S4.1 & \listo Parámetros del sistema ($d=19$, 950~Hz) & 1 col.\\
 T4 & \texttt{tab:rt\_param}      & S5 & \listo Parámetros del RT-OPP & 1 col.\\
-T5 & \texttt{tab:comparacion}    & S6.3 & \listo Pérdidas totales en el punto nominal, modelo y medición & 1 col.\\
+T5 & \texttt{tab:comparacion}    & S6.3 & Borrada en la ronda 1 de revisión (se ve en las Figs. F7 y F8) & --\\
 T6 & \texttt{tab:equipos}        & S6.0 & \listo Equipos del montaje & 1 col.\\
 \midrule
 A1 & \texttt{alg:rtopp}          & S5 & \listo Refinamiento RT del OPP & 1 col.\\
@@ -464,7 +464,7 @@ dispositivo a 950~Hz (1900~Hz equivalentes); mapas del modelo en
 $(I_d,I_q)$; modelo vs.\ medición en 8 puntos; tres efectos que explican la
 brecha frente a PD-PWM (offset no modelado, carga ligera, rizado); mejora
 hasta 14.4/37.7\pct{}.\\
-\campo{Elementos} F6, F7, F8, T5.\\
+\campo{Elementos} F6, F7, F8 (T5 borrada).\\
 \campo{Cambios}
 \begin{itemize}
 \item Conectar el rizado:
