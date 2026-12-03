@@ -240,9 +240,7 @@ first solves simplified SHE or SHC equations in real time
 fixes the phase of each harmonic and therefore cannot compensate grid
 harmonics of arbitrary phase \cite{tsekouras_tpel}. The second replaces the
 solver with artificial neural networks trained off-line
-\cite{filho_ann,ibanez_ann}. The third modifies a precomputed pattern in
-closed loop, as in model predictive pulse pattern control
-\cite{geyer_mp3c,dorfling_gp3c}. For distorted grids, the OPP has been
+\cite{filho_ann,ibanez_ann}. The third modifies a precomputed pattern online, as in model predictive pulse pattern control, which shifts the switching instants of the OPP to track its optimal flux trajectory \cite{geyer_mp3c,dorfling_gp3c}. For distorted grids, the OPP has been
 recomputed online from estimated grid harmonics \cite{tsekouras_ecce}, and
 its angles have been adjusted at every sample through a quadratic program
 with an analytic update \cite{tsekouras_tpel}. None of these online schemes
@@ -252,6 +250,9 @@ refined online to recover compliance with IEEE~519. This work follows the
 third path: the patterns are computed off-line with the complete nonlinear
 model and an extensive search over starting points, and an online optimizer
 with a bounded cost per sample refines them during operation.
+\old{[I9] The third modifies a precomputed pattern in
+closed loop, as in model predictive pulse pattern control
+\cite{geyer_mp3c,dorfling_gp3c}.}
 
 The contributions of this work are the following:
 \begin{itemize}
@@ -323,14 +324,12 @@ $\hat{v}_n = \frac{V_{dc}}{2}\sqrt{a_n^2+b_n^2}$ and the current TDD, normalized
 with respect to $I_{nom}$, is
 \begin{equation}
     I_{TDD} = \frac{100\pct}{I_{nom}}
-              \sqrt{\sum_{n\in\mathcal{N},\,n\geq5} \left(\hat{v}_n\,g_n\right)^2}
+              \sqrt{\sum_{n\in\mathcal{H}} \left(\hat{v}_n\,g_n\right)^2}
     \label{eq:tdd}
 \end{equation}
 where $g_n$ is the transfer function of the LCL filter, from converter voltage
 to grid current, evaluated at harmonic $n$ (Section~\ref{sec:filtro}), and
-$\mathcal{N}=\{1,5,7,11,\dots,49\}$ is the set of odd, non-triplen orders
-below the 50th: triplen harmonics do not flow in the line currents of the
-three-wire connection, and IEEE~519 bounds the distortion up to the 50th order.
+$\mathcal{N}=\{1,5,7,11,\dots,49\}$ is the set of odd, non-triplen orders below the 50th, and $\mathcal{H}=\mathcal{N}\setminus\{1\}$ the set of its harmonic orders: triplen harmonics do not flow in the line currents of the three-wire connection, and IEEE~519 bounds the distortion up to the 50th order.
 \subsection{Linear Level Constraints}
 Even when the virtual angle is used, the model in \cite{koukoula_junction}
 retains an integer level constraint, $-1 \leq u_i \leq 1$, which requires the
@@ -353,6 +352,7 @@ ordering inequalities are tightened by a minimum separation
 $\epsilon_{sep}=0.2^\circ$ between consecutive switching instants, which
 prevents zero-width pulses that would turn into direct transitions between
 the levels $+1$ and $-1$.}
+% ANTES (V3, ronda 2): suma sobre n in N con n >= 5 en (2) y (12)
 
 \subsection{LCL Filter}
 \label{sec:filtro}
@@ -801,7 +801,7 @@ The LUT of Section~\ref{sec:implementacion} stores solutions of
 \eqref{eq:opp_propuesto} on a discrete grid of operating points. Between
 grid points, and whenever the grid voltage carries background distortion
 that was not considered off-line, the stored pattern is no longer optimal
-and may even violate the harmonic limits. The angles are therefore refined
+and may even violate the harmonic limits. Storing patterns that also cover the grid background distortion is not viable: with the 38 angles of each pattern in single precision, a table of 25 current displacement angles and 200 modulation indices takes 760~kB, but adding the amplitudes of the 5th, 7th, 11th and 13th harmonics with a resolution of 0.01 multiplies its size by $10^8$, to about 76~TB, whereas the RT-OPP only needs the coarse table of Section~\ref{sec:implementacion}, of 34~kB. The angles are therefore refined
 online by a sequential quadratic program (SQP). In each iteration the
 harmonic spectrum and the loss model are linearized around the current
 angles $\gv$, a single Gauss--Newton (GN) step $\Delta\gv$ is computed,
@@ -919,7 +919,7 @@ $\mathbf{x}_n - \mathbf{x}_n^\star$, and \eqref{eq:tdd} becomes
 %
 \begin{equation}
   I_{TDD}(\gv) = \frac{100\pct}{I_{nom}}
-  \sqrt{\sum_{\substack{n\in\mathcal{N}\\ n\geq5}}
+  \sqrt{\sum_{n\in\mathcal{H}}
   \Big(\frac{V_{dc}}{2}\,g_n\Big)^{\!2}
   \big\|\mathbf{x}_n(\gv)-\mathbf{x}_n^\star\big\|^2},
   \label{eq:rt_tdd}
@@ -1149,16 +1149,7 @@ and $\lambda_u > 2\lambda_{\ell}c$ guarantees a unique minimizer of
 \eqref{eq:rt_fo}; with the values of Table~\ref{tab:rt_param},
 $c = 4.4$~W and the margin is $0.91$.}
 
-The quadratic residuals of \eqref{eq:rt_fo} do not preserve the relative
-weight of the two loss mechanisms. The gradient of a squared residual is
-proportional to the residual itself: the conduction term enters the step
-with $c\,t_i^0$ instead of the factor $c/\pi$ of \eqref{eq:pcond_final}, and the
-switching term with $e_i^0$, of the order of $E_{on}$, instead of the factor
-$2f_1I_{cond}$ of \eqref{eq:p_sw}. Although switching accounts for a
-significant share of the losses, the switching term is thus weighted
-several orders of magnitude below its actual share, so the online stage
-minimizes mainly the conduction losses, whereas the switching losses, with
-a number of events fixed by $d$, remain close to those of the table. Since
+ Since
 the table already minimizes \eqref{eq:pcond_final} and \eqref{eq:p_sw} at
 its nodes, the losses change little around them, and $\lambda_\ell$ mainly
 sets the trade-off between distortion and losses. The value
@@ -1179,6 +1170,16 @@ the main diagonal and the $\pm d$ off-diagonals of $\mathbf{W}$, and the
 loss terms require $\mathcal{O}(d)$ operations. The dominant cost of the OF
 is $\mathbf{J}^T\mathbf{Q}\mathbf{J}$, with $\mathcal{O}(N_h d^2)$
 operations.
+\old{[V8] The quadratic residuals of \eqref{eq:rt_fo} do not preserve the relative
+weight of the two loss mechanisms. The gradient of a squared residual is
+proportional to the residual itself: the conduction term enters the step
+with $c\,t_i^0$ instead of the factor $c/\pi$ of \eqref{eq:pcond_final}, and the
+switching term with $e_i^0$, of the order of $E_{on}$, instead of the factor
+$2f_1I_{cond}$ of \eqref{eq:p_sw}. Although switching accounts for a
+significant share of the losses, the switching term is thus weighted
+several orders of magnitude below its actual share, so the online stage
+minimizes mainly the conduction losses, whereas the switching losses, with
+a number of events fixed by $d$, remain close to those of the table.}
 
 % Figuras de resultados adelantadas en el fuente para que floten una por
 % pagina junto a su texto (una figure* aparece en la pagina siguiente).
@@ -1495,7 +1496,12 @@ never the lowest-loss strategy.
     Bottom: grid current spectrum without and with compensation.}
     \label{fig:compensacion}
 \end{figure*}
-Figs.~\ref{fig:comp_gdpwm} and~\ref{fig:comp_pwm} compare the model with
+Figs.~\ref{fig:comp_gdpwm} and~\ref{fig:comp_pwm} compare the model with measurements on the 10~kW prototype at eight operating points. The RT-OPP yields the lowest measured losses at every point. Against SV-GDPWM, it reduces the measured losses by 41.9\pct{} on average and by up to 47.9\pct{}, beyond the 36.0\pct{} predicted by the model at seven of the eight points. Against PWM, it saves 11.4\pct{} on average and up to 18.8\pct{} at $I_d = 15$~A. The gap with the model comes from a loss offset between measurement and model, discussed next.
+\old{Against SV-GDPWM, the measured reduction, 33.4\pct{} on average and
+between 29.3 and 37.7\pct{}, agrees with the 36.0\pct{} predicted by the
+model. Against PWM, it is 8.4\pct{} on average and reaches 14.4\pct{} at
+$I_d = 15$~A, below the 33.9\pct{} predicted.}
+\old{[VI7] Figs.~\ref{fig:comp_gdpwm} and~\ref{fig:comp_pwm} compare the model with
 measurements on the 10~kW prototype at eight operating points, with the RT-OPP
 (Section~\ref{subsec:setup}).
 The RT-OPP yields the
@@ -1506,11 +1512,7 @@ eight points, reaching 47.9\pct{} at $I_d = 10$~A and $I_q = 0$, where the
 model predicts 36.2\pct{}. Against PWM, it is 11.4\pct{} on average and
 reaches 18.8\pct{} at $I_d = 15$~A, where the model predicts 30.7\pct{};
 in absolute terms, the RT-OPP saves 2.5~W at that point, against 3.7~W
-predicted.
-\old{Against SV-GDPWM, the measured reduction, 33.4\pct{} on average and
-between 29.3 and 37.7\pct{}, agrees with the 36.0\pct{} predicted by the
-model. Against PWM, it is 8.4\pct{} on average and reaches 14.4\pct{} at
-$I_d = 15$~A, below the 33.9\pct{} predicted.}
+predicted.}
 
 The measured losses exceed the model by an offset due to effects that
 the model does not include, mainly the current ripple and the switching
@@ -1612,7 +1614,27 @@ measured losses from 13.23 to 12.40~W, a reduction of 6.3\pct{}.}
 
 % ============================ S8 ========================================
 \section{Conclusions}
-This work presented a multipolar OPP formulation with half-wave symmetry for a
+This work presented a loss-minimizing multipolar OPP for a grid-connected three-level SiC T-Type converter, together with a real-time stage that keeps it compliant with IEEE~519, and validated both on a 10~kW prototype. Replacing the integer level constraint by two linear inequalities on the virtual angles turns the multipolar OPP into a purely continuous nonlinear program, and the conduction and switching loss models of the T-Type, expressed directly in the virtual angles, let the optimizer minimize the losses explicitly: with Ipopt in Julia, the complete $(M,\varphi)$ table with $d=19$ is obtained in about 45~min, without any mixed-integer or global search.
+
+The measurements confirm the benefit of this formulation. At equal harmonic compliance, the RT-OPP yields the lowest losses at every measured operating point, 42\pct{} below SV-GDPWM on average and up to 48\pct{}, and 11\pct{} below PWM on average and up to 19\pct{}. The off-line optimizer spends the whole distortion margin allowed by the standard on reducing the losses, a margin that a classical OPP, which minimizes the distortion, cannot access. The real-time optimizer, with one Gauss--Newton iteration per update, then restores compliance with the individual IEEE~519 limits within about one fundamental period under grid background distortion: it lowers the measured current TDD from 29.5 to 3.9\pct{}, and compensating a fifth harmonic of 8\pct{} also reduces the measured losses by 6.3\pct{}. Since the patterns are corrected online, the RT-OPP needs a table of only 34~kB, whereas covering the grid background distortion off-line would require about 76~TB.
+
+The gain against PWM is smaller than the model predicts, mainly because the OPP, switching at a lower frequency, carries a larger current ripple, which the simplified loss model neglects. Including the ripple and the switching energies measured on the prototype in the loss model, and constraining the ripple in the off-line problem, is left for future work.
+\old{\dots\ confirm the reduction with respect to SV-GDPWM, 33\pct{} on
+average, whereas with respect to PWM it is smaller, 8\pct{} on average and
+up to 14\pct{}, since the measured losses include effects that the model
+neglects, such as the current ripple, and these weigh most at light load.}
+\old{The optimizer drives the current distortion to the regulatory limit and
+no further, \dots}
+% ----------------------------- Bibliografia -----------------------------
+\upd{Bibliografia: candidatas en \texttt{docs/REFERENCIAS.md}. La mas
+importante es Rahmanpour, Karamanakos y Geyer, IEEE TIA 2025 (version revista
+de \texttt{rahmanpour\_lcl}): OPP multipolar con LCL y limites armonicos de
+red como restricciones, es decir, lo mas cercano al problema off-line; un
+revisor la va a buscar. Se cita en el parrafo 3 de la introduccion y se
+diferencia porque minimiza distorsion, no perdidas. Despues, las versiones
+revista de Koukoula (TIA 2025 y TPEL 2025), que reemplazan a
+\texttt{koukoula\_ecce23} y \texttt{koukoula\_junction}.}
+\old{[C4] This work presented a multipolar OPP formulation with half-wave symmetry for a
 three-level T-Type inverter with SiC devices, aimed at directly minimizing the
 converter losses under a regulatory TDD constraint. The virtual angle, together
 with the replacement of the integer level constraint by two linear inequalities
@@ -1650,22 +1672,7 @@ carrier-based scheme cannot access, since its harmonic performance is a
 by-product of the carrier frequency rather than a specification. The
 real-time stage then lowers the distortion to about one third of the limit
 at almost no cost in losses, which leaves room for grid background
-harmonics.
-\old{\dots\ confirm the reduction with respect to SV-GDPWM, 33\pct{} on
-average, whereas with respect to PWM it is smaller, 8\pct{} on average and
-up to 14\pct{}, since the measured losses include effects that the model
-neglects, such as the current ripple, and these weigh most at light load.}
-\old{The optimizer drives the current distortion to the regulatory limit and
-no further, \dots}
-% ----------------------------- Bibliografia -----------------------------
-\upd{Bibliografia: candidatas en \texttt{docs/REFERENCIAS.md}. La mas
-importante es Rahmanpour, Karamanakos y Geyer, IEEE TIA 2025 (version revista
-de \texttt{rahmanpour\_lcl}): OPP multipolar con LCL y limites armonicos de
-red como restricciones, es decir, lo mas cercano al problema off-line; un
-revisor la va a buscar. Se cita en el parrafo 3 de la introduccion y se
-diferencia porque minimiza distorsion, no perdidas. Despues, las versiones
-revista de Koukoula (TIA 2025 y TPEL 2025), que reemplazan a
-\texttt{koukoula\_ecce23} y \texttt{koukoula\_junction}.}
+harmonics.}
 
 \com{Comentario: al final vere las bibliografias que falten}
 

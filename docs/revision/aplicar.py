@@ -27,11 +27,18 @@ def texto_elegido(it, r):
     return it['opciones'][o - 1]['texto'] if o else it['propuesta']
 
 def es_codigo(t):
-    return bool(re.search(r'\\begin\{|\\label\{|\\end\{|&', t))
+    # entornos, o matematica suelta (sin $) que no se puede mostrar en texto
+    if re.search(r'\\begin\{|\\label\{|\\end\{|&', t):
+        return True
+    return '$' not in t and bool(re.search(r'\\(sqrt|sum|frac|big|left|mathbf|int)', t))
+
+def nuevo_es_reescritura(it):
+    # una frase corta que solo se extiende (p. ej. un ancla para agregar texto) no necesita \\old
+    return not it.get('propuesta', '').startswith(it.get('original', '\x00'))
 
 def insertar_old(s, k, it, viejo):
     """Inserta el texto anterior despues de la posicion k (fin del texto nuevo)."""
-    if not viejo.strip() or it.get('sin_old'):
+    if not viejo.strip() or it.get('sin_old') or len(viejo.split()) < 8 and not nuevo_es_reescritura(it):
         return s
     if es_codigo(viejo):
         com = '\n'.join('% ' + l for l in viejo.strip().split('\n'))

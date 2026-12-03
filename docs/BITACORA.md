@@ -685,3 +685,20 @@ responde. (Agregada a CLAUDE.md.)
   classical OPP ... cannot access") y L1 (tamano de la LUT en el inicio de
   la Seccion V; los numeros de la captura del autor no calzan con el paper:
   25 phi, 9 M y 38 angulos; opcion B recalculada: 760 kB -> 76 TB vs 34 kB).
+
+### Ronda 2 aplicada
+
+- Respuestas en `docs/revision/respuestas_ronda2.txt`. Aplicados I9, V3
+  (conjunto H), V8 (sin el parrafo de los residuos), VI7 (texto editado por
+  el autor), C4 (conclusiones nuevas) y L1 opcion B (760 kB -> 76 TB contra
+  34 kB, al inicio de la Seccion V). VI5: el autor confirma que el
+  enclavamiento de su SV-GDPWM se centra en el peak de corriente.
+- Pedido en L1: frase breve de la LUT en las conclusiones (agregada tras el
+  6.3 %: 34 kB contra 76 TB).
+- `aplicar.py`: la matematica suelta del original va como comentario y no en
+  \old (rompia la compilacion con los \old visibles); no se guarda \old de
+  anclas cortas que solo se extienden.
+- Compila sin overfull (13 paginas; 16 con los \old visibles). Figuras
+  igual de repartidas.
+- Pendientes: tiempo de ejecucion RT; rotulos de figuras (OPP -> RT-OPP,
+  "Current phase", M = 0.91); bibliografia; revista y clase journal.
