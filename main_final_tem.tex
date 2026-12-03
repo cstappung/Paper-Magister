@@ -480,19 +480,8 @@ larger, so the integral over the pulse must be taken in absolute value.}
     \label{fig:patron_opp}
 \end{figure}
 
-\subsection{Switching Losses}
-
-Switching losses depend on the voltage and the current at the exact switching
-instant. Since every transition is single-level, the switched voltage is always
-$V_{dc}/2$. Table~\ref{tab:transiciones_zvs} summarizes, for positive phase
-current, which device incurs a loss in each transition and which one switches at
-zero voltage (zero voltage switching, ZVS). ZVS arises during the dead time between complementary gate signals: the current, whose direction is set by the load, commutates to the antiparallel diode of the incoming switch, which then turns on at nearly zero voltage and without losses. Moreover, the reverse recovery charge of the
-SiC diode is negligible, so that both contributions approach zero.
-\old{[III4] ZVS arises from the directionality
-of the current: if at the firing instant it already flows through the
-antiparallel diode, the diode keeps the switch voltage close to zero and the
-transistor switches without losses.}
-
+% Tabla II adelantada en el fuente: queda en la p. 3 bajo la Tabla I y deja
+% lugar en la p. 4 (ver tambien la Tabla III).
 \begin{table}[!t]
     \centering
     \caption{Switching transitions and ZVS conditions.}
@@ -511,6 +500,20 @@ transistor switches without losses.}
     \egroup
     \label{tab:transiciones_zvs}
 \end{table}
+
+\subsection{Switching Losses}
+
+Switching losses depend on the voltage and the current at the exact switching
+instant. Since every transition is single-level, the switched voltage is always
+$V_{dc}/2$. Table~\ref{tab:transiciones_zvs} summarizes, for positive phase
+current, which device incurs a loss in each transition and which one switches at
+zero voltage (zero voltage switching, ZVS). ZVS arises during the dead time between complementary gate signals: the current, whose direction is set by the load, commutates to the antiparallel diode of the incoming switch, which then turns on at nearly zero voltage and without losses. Moreover, the reverse recovery charge of the
+SiC diode is negligible, so that both contributions approach zero.
+\old{[III4] ZVS arises from the directionality
+of the current: if at the firing instant it already flows through the
+antiparallel diode, the diode keeps the switch voltage close to zero and the
+transistor switches without losses.}
+
 
 In each transition only the device that switches under voltage contributes
 losses, so it is enough to account for those events: one turn-on per $\gamma_i$
@@ -545,6 +548,36 @@ differentiable in $\gv$.}
 SiC module at the blocking voltage as $E_0+E'i$ and corrected for the gate
 resistance $R_G$: $E_{on}$ and $E_{off}$ are the slopes $E'$, and
 $P_{sw,0}=2f_1d\,(E_{on,0}+E_{off,0})$ is the part independent of $\gv$.}
+
+% Tabla III adelantada en el fuente: llena la p. 4, donde empieza la
+% Seccion IV que la cita (sin ella la columna izquierda quedaba corta).
+\begin{table}[!t]
+    \centering
+    \caption{System parameters considered.}
+    \bgroup
+    \def\arraystretch{1.0}
+    % \rowcolor desborda la columna por ~2.5pt con el \tabcolsep por defecto.
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcr@{}}
+        \toprule
+        Parameter & Symbol & Value \\ \midrule
+        Rated power & $P_{nom}$ & 10 kW \\
+        DC-link voltage & $V_{dc}$ & 750 V \\
+        Pulses per half-cycle & $d$ & 19 \\
+        Switching frequency per device & $f_{sw}$ & 950 Hz \\
+        Filter inductances & $L_1 = L_2$ & 1 mH \\
+        Filter capacitor & $C$ & 46 $\mu$F \\
+        Resonance frequency & $f_{res}$ & 1050 Hz \\
+        Regulatory limit & TDD & 5\pct{} \\
+        Grid voltage (line-to-line/RMS) & $V_{LL}$ & 400 V \\
+        Rated current & $I_{nom}$ & 20 A \\
+        Fundamental frequency & $f_1$ & 50 Hz \\
+        T-Type SiC module & --- & CHB011M12GM4T \\
+        \bottomrule
+    \end{tabular*}
+    \egroup
+    \label{tab:parametros}
+\end{table}
 
 \begin{figure*}[t]
   \centering
@@ -635,33 +668,6 @@ between $-180^\circ$ and $180^\circ$.  The whole procedure takes about 45~min.
 % Pendiente: verificar como se impuso la continuidad a lo largo de phi en
 % Julia (o si no se impuso, porque la re-siembra con histeresis lo cubre).
 
-\begin{table}[!t]
-    \centering
-    \caption{System parameters considered.}
-    \bgroup
-    \def\arraystretch{1.0}
-    % \rowcolor desborda la columna por ~2.5pt con el \tabcolsep por defecto.
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcr@{}}
-        \toprule
-        Parameter & Symbol & Value \\ \midrule
-        Rated power & $P_{nom}$ & 10 kW \\
-        DC-link voltage & $V_{dc}$ & 750 V \\
-        Pulses per half-cycle & $d$ & 19 \\
-        Switching frequency per device & $f_{sw}$ & 950 Hz \\
-        Filter inductances & $L_1 = L_2$ & 1 mH \\
-        Filter capacitor & $C$ & 46 $\mu$F \\
-        Resonance frequency & $f_{res}$ & 1050 Hz \\
-        Regulatory limit & TDD & 5\pct{} \\
-        Grid voltage (line-to-line/RMS) & $V_{LL}$ & 400 V \\
-        Rated current & $I_{nom}$ & 20 A \\
-        Fundamental frequency & $f_1$ & 50 Hz \\
-        T-Type SiC module & --- & CHB011M12GM4T \\
-        \bottomrule
-    \end{tabular*}
-    \egroup
-    \label{tab:parametros}
-\end{table}
 
 
 \subsection{Control and Pattern Generation}
@@ -1852,24 +1858,20 @@ doi: 10.3390/en11010113.
 
 \end{thebibliography}
 
-% Ultima pagina: las referencias terminan en la columna izquierda y las
-% biografias van juntas arriba de la derecha. IEEEtran pone un espacio
-% elastico (fil) antes de cada biografia que las reparte hasta el pie; el
-% \vspace con filll del final se lleva todo ese espacio. Si las referencias
-% llegan a pasar a la columna derecha, sacar el \newpage.
-\newpage
-% Biografias: texto pendiente; la caja reserva el lugar de la foto
-% (1 x 1.25 in) para estimar el largo final.
-\newcommand{\fotopendiente}{\fbox{\parbox[c][1.15in][c]{0.9in}{\centering\footnotesize foto}}}
-\begin{IEEEbiography}[{\fotopendiente}]{Carlos Stappung}
-[Biography pending, about 100 words: degrees, current position, research
-interests.]
+% Biografias juntas en un bloque que no se corta (minipage): siguen a las
+% referencias en la misma columna si caben, o pasan juntas a la siguiente.
+% Dentro de la minipage no se estira el espacio elastico (fil) que IEEEtran
+% pone antes de cada biografia. Texto y fotos del autor (2026-12-03); las
+% fotos (Figures/Carlos_Stappung.pdf, Figures/Javier_Pereda.pdf) estan en
+% Overleaf.
+\noindent\begin{minipage}{\columnwidth}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Figures/Carlos_Stappung.pdf}}]
+{Carlos Stappung} received the B.Sc.(Eng.) in electrical engineering in 2025 from the Pontificia Universidad Cat\'olica de Chile, Santiago, Chile, where he is currently working toward his MsC degree. Since 2024, he has been with the Power and Energy Conversion Laboratory, Pontificia Universidad Cat\'olica de Chile. His current research interests include optimized modulation in three level converters for PV and BESS applications.
 \end{IEEEbiography}
-
-\begin{IEEEbiography}[{\fotopendiente}]{Javier Pereda}
-[Biography pending, about 100 words: degrees, current position, research
-interests.]
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Figures/Javier_Pereda.pdf}}]
+{Javier Pereda}
+(S'09--M'14--SM'23) received the B.Sc. (Eng.) degree with highest honors in electrical engineering in 2009, and the M.Sc. and Ph.D. degrees in electrical engineering in 2013, all from Pontificia Universidad Cat\'olica de Chile, Santiago, Chile. In 2013, he joined the Electrical Department, Pontificia Universidad Cat\'olica de Chile, where he is currently an Associate Professor. From 2014 to 2016, he was an Associate Research with the Control and Power Group, Department of Electrical and Electronic Engineering, Imperial College London, U.K. He is an Associate Research of the UC Energy Research Center, Chile, and the Solar Energy Research Center (SERC Chile). He is the Principal Investigator of the Electric Vehicle Laboratory and the Power and Energy Conversion Laboratory (PEClab), Pontificia Universidad Cat\'olica de Chile. His research interests include power electronics and control applied to electric vehicles, energy storage, ac and dc electric networks, renewable energy, multilevel converters, industrial applications, and motor drives.
 \end{IEEEbiography}
-\vspace*{0pt plus 1filll}
+\end{minipage}
 
 \end{document}

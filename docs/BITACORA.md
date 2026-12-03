@@ -782,3 +782,18 @@ responde. (Agregada a CLAUDE.md.)
   pasa a `filll` (con `fill` volvian a separarse).
 - Tablas: se saco `\rowcolor{Gray}` del encabezado de todas; con `tabular*`
   el gris salia cortado entre columnas.
+- Segundo aviso del autor: con `\raggedbottom` la columna izquierda de la
+  p. 4 quedaba con un hueco al pie, y las biografias pasaban solas a la
+  columna derecha. En `main_final_tem.tex`:
+  - Tabla II antes de "Switching Losses" (queda en la p. 3 bajo la Tabla I)
+    y Tabla III antes de la Fig. 3 (llena la p. 4, donde empieza la
+    Seccion IV). Tabla III sigue siendo la III.
+  - Biografias: texto y fotos del autor (`Figures/Carlos_Stappung.pdf`,
+    `Figures/Javier_Pereda.pdf`, estan en Overleaf, no en el repo). Van en
+    una minipage, sin `\newpage` ni `\vspace`: siguen a las referencias. En
+    la version actual las referencias llenan la columna izquierda, asi que
+    las biografias quedan arriba de la derecha.
+  - La biografia de Pereda es mas larga que la foto: el texto vuelve al
+    ancho completo bajo la foto (comportamiento normal de IEEEtran).
+- `MAIN_FINAL.tex` (conferencia) no tiene huecos con `\raggedbottom`; no se
+  movieron sus tablas.
