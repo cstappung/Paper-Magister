@@ -736,3 +736,15 @@ responde. (Agregada a CLAUDE.md.)
   tampoco.
 - La app acepta `titulo_marca`/`titulo_entendi` por ronda (rotulos del bloque
   del comentario).
+
+### Ronda 3 aplicada
+
+- Respuestas en `docs/revision/respuestas_ronda3.txt`. Aplicados R10
+  (resonancia en linea), R11 (sin entrada de la Seccion IV), R12, R15 (con
+  "the dominant term is ... with O(N_h d^2) operations", pedido del autor),
+  R16 (re-siembra breve, manteniendo que es rara y no afecta al control),
+  R20 (captions de las Figs. 3, 5 y 10) y R21 (con punto en vez de ":" tras
+  "explicitly"). El resto, no: el autor prefiere quedarse en 12 paginas.
+- Resultado: 12 paginas, sin overfull; la ultima pagina empieza en la ref. [9]
+  (antes [4]), unas 15 lineas menos. Con los \old visibles compila (16).
+- `aplicar.py`: un \caption viejo va como comentario (% ANTES), no en \old.
