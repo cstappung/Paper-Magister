@@ -51,6 +51,10 @@ Bitacora de cambios y pendientes: `docs/BITACORA.md` (mantenerla al dia).
   `\renewcommand{\upd|\sug|\old|\com}[1]{}` (comentar una para mostrar
   esas notas). Los comentarios azules del autor van con `\com{...}`; si el
   autor pega `\textcolor{blue}{...}`, convertirlos a `\com`.
+- Revision por rondas (desde 2026-12-03): el autor anota el PDF a mano y
+  responde las propuestas en una app HTML (`tools/revision_app/`); se le
+  manda el .zip y devuelve `respuestas_rondaN.txt`. Flujo y formato en
+  `docs/revision/README.md`. Lo que apruebe en la app cuenta como "aplicar".
 - Figuras: una `figure*` por pagina (`dbltopnumber` = 1, `[t]` sin `!`);
   las de resultados estan adelantadas en el fuente para caer junto a su
   texto. Si cambia el texto, recompilar y revisar que sigan repartidas.

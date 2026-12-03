@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision del paper</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="barra">
+  <div class="titulo">
+    <strong id="tituloRonda">Revision del paper</strong>
+    <span id="subtitulo"></span>
+  </div>
+  <div class="progreso" title="Respondidas">
+    <div class="pbar"><div id="pfill"></div></div>
+    <span id="ptexto"></span>
+  </div>
+  <div class="acciones">
+    <button id="btnResumen" class="sec">Resumen</button>
+    <label class="sec boton">Importar<input id="fImport" type="file" accept=".txt,.json" hidden></label>
+    <button id="btnExport" class="prim">Generar archivo para Claude</button>
+  </div>
+</header>
+
+<div id="cuerpo">
+  <nav id="lista">
+    <div class="filtros">
+      <select id="fEstado">
+        <option value="todas">Todas</option>
+        <option value="pendientes">Sin responder</option>
+        <option value="respondidas">Respondidas</option>
+      </select>
+      <input id="fBuscar" type="search" placeholder="Buscar...">
+    </div>
+    <ul id="items"></ul>
+  </nav>
+
+  <main id="panel"></main>
+</div>
+
+<div id="modal" class="oculto"><img id="modalImg" alt=""></div>
+<div id="aviso" class="oculto"></div>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

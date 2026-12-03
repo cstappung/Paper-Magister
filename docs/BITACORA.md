@@ -619,3 +619,24 @@ responde. (Agregada a CLAUDE.md.)
 - Conclusiones: se quito "between table entries" (sin resultado que lo
   respalde). Tiempo de ejecucion RT: trabajo pendiente del autor (\upd en
   la Seccion V, oculta).
+
+## 2026-12-03
+
+### Ronda 1 de revision (PDF anotado a mano)
+
+- El autor paso el PDF anotado (rar en dos partes, iPad). Se transcribieron
+  sus marcas en 51 items (`docs/revision/ronda1.json`, recortes en
+  `docs/revision/ronda1/img/`): abstract (3), introduccion (9), II (4),
+  III (5), IV (2), V (11), VI (10), conclusiones (4) y 3 pedidos de
+  informacion (PPT de formulas, paper de la estrategia "SV-GDPWM", que segun
+  el autor no es space vector; significado de los puntos verdes).
+- App de revision interactiva en `tools/revision_app/` (KaTeX local, diff
+  por palabras, guardado en localStorage, exporta un .txt con JSON). Zip
+  enviado al autor; se espera `respuestas_ronda1.txt`.
+- Hallazgo propio: el abstract decia "one Gauss-Newton iteration per 200 us
+  control period", pero el codigo reparte cada iteracion en 5 muestras
+  (M_CYC = 5). Corregido en la propuesta A1.
+- Notas a revisar con el autor: II-A decia que QWS impone simetria "entre
+  semiciclos" (eso es HWS) y atribuia a [12] soluciones fuera de QWS sin
+  confirmar; V-E (Angles) en el codigo es barrera log + fraccion a la
+  frontera + proyecciones alternadas (clamp_angles).
