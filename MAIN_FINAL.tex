@@ -1201,6 +1201,15 @@ operations.}
     \includegraphics[width=\textwidth]{figuras/Vis_lut/G_raster_sw.png}
     \caption{(a) Pulse pattern over the grid angle for each $\varphi$ of the table; (b) pattern at $M = 0.87$ and $\varphi = 0^\circ$; (c) switching events per $15^\circ$ of grid angle; (d) switching angles versus $M$ at $\varphi = 0^\circ$. Solid and dotted lines: current peaks and zero crossings.}
     \label{fig:patron_pulsos}
+    % Figs. 5 y 6 en un mismo flotante: con la Fig. 5 nueva (mas baja) caben
+    % juntas y quedan en la pagina de su texto.
+    \vspace{2mm}
+    \includegraphics[width=0.95\textwidth]{figuras/fft_comparacion_rt/fft_comparacion_rt.png}
+    \caption{Simulation results: (a) current TDD versus delivered power,
+    against the 5\pct{} limit;
+    (b) harmonic spectrum of the grid current at the nominal point, against the
+    limits of IEEE~519 (shaded staircase).}
+    \label{fig:fft_comparacion}
 \end{figure*}
 \subsection{Constraint Handling}
 \label{subsec:rt_con}
@@ -1268,15 +1277,6 @@ when the operating point changes; since this happens rarely, it does not
 affect the current control loop.}
 
 % ============================ S7 ========================================
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.95\textwidth]{figuras/fft_comparacion_rt/fft_comparacion_rt.png}
-    \caption{Simulation results: (a) current TDD versus delivered power,
-    against the 5\pct{} limit;
-    (b) harmonic spectrum of the grid current at the nominal point, against the
-    limits of IEEE~519 (shaded staircase).}
-    \label{fig:fft_comparacion}
-\end{figure*}
 \section{Simulation and Experimental Results}
 
 This section first describes the experimental setup and then presents the

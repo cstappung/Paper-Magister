@@ -753,3 +753,24 @@ responde. (Agregada a CLAUDE.md.)
   12 paginas, sin overfull, la ultima empieza en la ref. [20] y lleva las
   biografias. Para regenerarlo: `diff -u` entre el MAIN_FINAL del commit
   anterior y main_final_tem, y `patch` sobre el MAIN_FINAL nuevo.
+
+### Fig. 5 nueva y arreglo de la diagramacion (2026-12-03)
+
+- El autor cambio la Fig. 5 (`figuras/Vis_lut/G_raster_sw.png`, ahora
+  10135x3426, mas baja). Se saco del PDF que compilo (pdfimages, sin
+  perdida). El `G_raster_sw-export.svg` del repo es el de la version
+  anterior: falta que el autor suba el nuevo.
+- Con la figura mas baja el texto avanzaba mas rapido que las figuras: las
+  Figs. 6 a 9 caian una pagina despues de su texto y las 8 y 9 despues de las
+  conclusiones. Arreglo: Figs. 5 y 6 en un mismo flotante (en
+  `MAIN_FINAL.tex` y `main_final_tem.tex`). Quedan Fig. 5+6 en p8, Fig. 7 en
+  p9, Figs. 8+9 en p10 y Fig. 10 en p11, cada una con su texto.
+- `main_final_tem.tex`: la ultima pagina dejaba la biografia de Stappung al
+  pie de la columna izquierda y la de Pereda arriba de la derecha (IEEEtran
+  pone `\vskip ... plus 1fil` antes de cada biografia). Ahora hay `\newpage`
+  antes de las biografias y `\vspace*{0pt plus 1fill}` al final: referencias
+  a la izquierda y las dos biografias juntas arriba a la derecha.
+- Ambas versiones: 12 paginas, sin overfull. El PDF del autor se reproduce
+  exacto compilando `main_final_tem.tex` con el `IEEEtran.cls` del repo.
+- Pendiente de figuras (del autor): en la Fig. 5 nueva siguen "Current phase"
+  y M hasta 0.91; en la Fig. 7 la leyenda dice "PD-PWM" y el texto "PWM".
