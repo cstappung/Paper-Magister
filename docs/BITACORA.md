@@ -797,3 +797,15 @@ responde. (Agregada a CLAUDE.md.)
     ancho completo bajo la foto (comportamiento normal de IEEEtran).
 - `MAIN_FINAL.tex` (conferencia) no tiene huecos con `\raggedbottom`; no se
   movieron sus tablas.
+- Tercer aviso del autor (p. 4 seguia con espacio al pie): el arreglo
+  anterior solo habia movido el hueco. Causa: el bloque titulo de la
+  Seccion IV + parrafo + problema (8) no se puede cortar y no cabe al final
+  de la columna izquierda de la p. 4. Arreglo final, en ambas versiones:
+  Tabla III con `[!b]` al pie de esa columna (en el fuente, antes de "In each
+  transition..."), y vuelta a `\flushbottom` (se saco `\raggedbottom`).
+  Medido con `tools/diagramacion/huecos.py`: ninguna columna queda corta
+  (antes 12 lineas en la p. 4 de la journal y 8 en la de conferencia).
+- `main_final_tem.tex`, biografias: se saco la minipage; un `\patchcmd`
+  sobre `\\IEEEbiography` anula el `plus 1fil` que las empujaba al pie de la
+  columna. Ahora siguen a las referencias en la columna izquierda de la p. 12
+  y la de Pereda continua en la derecha (como en IEEE).

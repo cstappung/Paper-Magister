@@ -76,10 +76,17 @@
 % Una figura a dos columnas por pagina: reparte las figuras de resultados.
 % Las figure* van con [t] (sin !) para que se respete este limite.
 \setcounter{dbltopnumber}{1}
-% Sin estirar los espacios verticales para llenar cada columna: con
-% \flushbottom (defecto de IEEEtran) una columna corta separaba de mas las
-% ecuaciones, p. ej. la (7). El sobrante queda al pie de la columna.
-\raggedbottom
+% Columnas parejas (\flushbottom, defecto de IEEEtran). Si una columna queda
+% muy corta (un bloque que no se corta no cabe al pie), el sobrante se reparte
+% en los espacios de las ecuaciones y se nota: se arregla moviendo un
+% flotante, como la Tabla III en la p. 4.
+% Biografias: IEEEtran pone \vskip 4\baselineskip plus 1fil antes de cada una,
+% y ese fil las empuja al pie de la columna. Se deja el espacio fijo.
+\usepackage{etoolbox}
+\makeatletter
+% (el entorno tiene argumento opcional: el cuerpo esta en \\IEEEbiography)
+\expandafter\patchcmd\csname\string\IEEEbiography\endcsname{plus 1fil}{plus 0pt}{}{\typeout{AVISO: no se pudo parchar IEEEbiography}}
+\makeatother
 
 %=========================================================================
 \begin{document}
@@ -515,6 +522,37 @@ antiparallel diode, the diode keeps the switch voltage close to zero and the
 transistor switches without losses.}
 
 
+% Tabla III al pie de la columna izquierda de la p. 4: el bloque de la
+% Seccion IV con el problema (8) no se puede cortar y no cabe ahi; sin la
+% tabla la columna quedaba con unas 12 lineas vacias.
+\begin{table}[!b]
+    \centering
+    \caption{System parameters considered.}
+    \bgroup
+    \def\arraystretch{1.0}
+    % \rowcolor desborda la columna por ~2.5pt con el \tabcolsep por defecto.
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcr@{}}
+        \toprule
+        Parameter & Symbol & Value \\ \midrule
+        Rated power & $P_{nom}$ & 10 kW \\
+        DC-link voltage & $V_{dc}$ & 750 V \\
+        Pulses per half-cycle & $d$ & 19 \\
+        Switching frequency per device & $f_{sw}$ & 950 Hz \\
+        Filter inductances & $L_1 = L_2$ & 1 mH \\
+        Filter capacitor & $C$ & 46 $\mu$F \\
+        Resonance frequency & $f_{res}$ & 1050 Hz \\
+        Regulatory limit & TDD & 5\pct{} \\
+        Grid voltage (line-to-line/RMS) & $V_{LL}$ & 400 V \\
+        Rated current & $I_{nom}$ & 20 A \\
+        Fundamental frequency & $f_1$ & 50 Hz \\
+        T-Type SiC module & --- & CHB011M12GM4T \\
+        \bottomrule
+    \end{tabular*}
+    \egroup
+    \label{tab:parametros}
+\end{table}
+
 In each transition only the device that switches under voltage contributes
 losses, so it is enough to account for those events: one turn-on per $\gamma_i$
 and one turn-off per $\gamma_{i+d}$. Since the phase current is sinusoidal, the switched current is proportional to $\sin(\gamma_i-\varphi)$ at turn-on and to $\sin(\gamma_{i+d}-\pi-\varphi)$ at
@@ -549,35 +587,6 @@ SiC module at the blocking voltage as $E_0+E'i$ and corrected for the gate
 resistance $R_G$: $E_{on}$ and $E_{off}$ are the slopes $E'$, and
 $P_{sw,0}=2f_1d\,(E_{on,0}+E_{off,0})$ is the part independent of $\gv$.}
 
-% Tabla III adelantada en el fuente: llena la p. 4, donde empieza la
-% Seccion IV que la cita (sin ella la columna izquierda quedaba corta).
-\begin{table}[!t]
-    \centering
-    \caption{System parameters considered.}
-    \bgroup
-    \def\arraystretch{1.0}
-    % \rowcolor desborda la columna por ~2.5pt con el \tabcolsep por defecto.
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcr@{}}
-        \toprule
-        Parameter & Symbol & Value \\ \midrule
-        Rated power & $P_{nom}$ & 10 kW \\
-        DC-link voltage & $V_{dc}$ & 750 V \\
-        Pulses per half-cycle & $d$ & 19 \\
-        Switching frequency per device & $f_{sw}$ & 950 Hz \\
-        Filter inductances & $L_1 = L_2$ & 1 mH \\
-        Filter capacitor & $C$ & 46 $\mu$F \\
-        Resonance frequency & $f_{res}$ & 1050 Hz \\
-        Regulatory limit & TDD & 5\pct{} \\
-        Grid voltage (line-to-line/RMS) & $V_{LL}$ & 400 V \\
-        Rated current & $I_{nom}$ & 20 A \\
-        Fundamental frequency & $f_1$ & 50 Hz \\
-        T-Type SiC module & --- & CHB011M12GM4T \\
-        \bottomrule
-    \end{tabular*}
-    \egroup
-    \label{tab:parametros}
-\end{table}
 
 \begin{figure*}[t]
   \centering
@@ -1858,13 +1867,11 @@ doi: 10.3390/en11010113.
 
 \end{thebibliography}
 
-% Biografias juntas en un bloque que no se corta (minipage): siguen a las
-% referencias en la misma columna si caben, o pasan juntas a la siguiente.
-% Dentro de la minipage no se estira el espacio elastico (fil) que IEEEtran
-% pone antes de cada biografia. Texto y fotos del autor (2026-12-03); las
+% Biografias a continuacion de las referencias (sin el espacio elastico de
+% IEEEtran, ver el \patchcmd del preambulo). Cada biografia pasa entera a la
+% columna siguiente si no cabe. Texto y fotos del autor (2026-12-03); las
 % fotos (Figures/Carlos_Stappung.pdf, Figures/Javier_Pereda.pdf) estan en
 % Overleaf.
-\noindent\begin{minipage}{\columnwidth}
 \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Figures/Carlos_Stappung.pdf}}]
 {Carlos Stappung} received the B.Sc.(Eng.) in electrical engineering in 2025 from the Pontificia Universidad Cat\'olica de Chile, Santiago, Chile, where he is currently working toward his MsC degree. Since 2024, he has been with the Power and Energy Conversion Laboratory, Pontificia Universidad Cat\'olica de Chile. His current research interests include optimized modulation in three level converters for PV and BESS applications.
 \end{IEEEbiography}
@@ -1872,6 +1879,5 @@ doi: 10.3390/en11010113.
 {Javier Pereda}
 (S'09--M'14--SM'23) received the B.Sc. (Eng.) degree with highest honors in electrical engineering in 2009, and the M.Sc. and Ph.D. degrees in electrical engineering in 2013, all from Pontificia Universidad Cat\'olica de Chile, Santiago, Chile. In 2013, he joined the Electrical Department, Pontificia Universidad Cat\'olica de Chile, where he is currently an Associate Professor. From 2014 to 2016, he was an Associate Research with the Control and Power Group, Department of Electrical and Electronic Engineering, Imperial College London, U.K. He is an Associate Research of the UC Energy Research Center, Chile, and the Solar Energy Research Center (SERC Chile). He is the Principal Investigator of the Electric Vehicle Laboratory and the Power and Energy Conversion Laboratory (PEClab), Pontificia Universidad Cat\'olica de Chile. His research interests include power electronics and control applied to electric vehicles, energy storage, ac and dc electric networks, renewable energy, multilevel converters, industrial applications, and motor drives.
 \end{IEEEbiography}
-\end{minipage}
 
 \end{document}

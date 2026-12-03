@@ -61,8 +61,12 @@ Bitacora de cambios y pendientes: `docs/BITACORA.md` (mantenerla al dia).
   Las Figs. 5 y 6 (patrones y TDD) comparten un flotante, igual que las 8 y 9.
 - `main_final_tem.tex` (plantilla journal) es la version que el autor compila
   ahora en Overleaf, con el `IEEEtran.cls` del repo (no el de la plantilla).
-  Cada cambio a `MAIN_FINAL.tex` se replica ahi; revisar tambien su ultima
-  pagina (referencias a la izquierda, biografias arriba a la derecha).
+  Cada cambio a `MAIN_FINAL.tex` se replica ahi. Las biografias siguen a
+  las referencias (espacio elastico de IEEEtran anulado con `\patchcmd`).
+- Despues de compilar, medir columnas cortas con
+  `python3 tools/diagramacion/huecos.py <pdf>` (con `\flushbottom` una columna
+  corta estira las ecuaciones; el autor lo nota). Se arregla moviendo un
+  flotante (ej. Tabla III con `[!b]` al pie de la p. 4), no con `\raggedbottom`.
 
 ## Archivos
 
