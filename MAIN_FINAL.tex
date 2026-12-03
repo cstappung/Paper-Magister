@@ -72,10 +72,10 @@
 % Una figura a dos columnas por pagina: reparte las figuras de resultados.
 % Las figure* van con [t] (sin !) para que se respete este limite.
 \setcounter{dbltopnumber}{1}
-% Sin estirar los espacios verticales para llenar cada columna: con
-% \flushbottom (defecto de IEEEtran) una columna corta separaba de mas las
-% ecuaciones, p. ej. la (7). El sobrante queda al pie de la columna.
-\raggedbottom
+% Columnas parejas (\flushbottom, defecto de IEEEtran). Si una columna queda
+% muy corta (un bloque que no se corta no cabe al pie), el sobrante se reparte
+% en los espacios de las ecuaciones y se nota: se arregla moviendo un
+% flotante, como la Tabla III en la p. 4.
 
 %=========================================================================
 \begin{document}
@@ -499,6 +499,37 @@ transistor switches without losses.}
     \label{tab:transiciones_zvs}
 \end{table}
 
+% Tabla III al pie de la columna izquierda de la p. 4: el bloque de la
+% Seccion IV con el problema (8) no se puede cortar y no cabe ahi; sin la
+% tabla la columna quedaba con unas 8 lineas vacias.
+\begin{table}[!b]
+    \centering
+    \caption{System parameters considered.}
+    \bgroup
+    \def\arraystretch{1.0}
+    % \rowcolor desborda la columna por ~2.5pt con el \tabcolsep por defecto.
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcr@{}}
+        \toprule
+        Parameter & Symbol & Value \\ \midrule
+        Rated power & $P_{nom}$ & 10 kW \\
+        DC-link voltage & $V_{dc}$ & 750 V \\
+        Pulses per half-cycle & $d$ & 19 \\
+        Switching frequency per device & $f_{sw}$ & 950 Hz \\
+        Filter inductances & $L_1 = L_2$ & 1 mH \\
+        Filter capacitor & $C$ & 46 $\mu$F \\
+        Resonance frequency & $f_{res}$ & 1050 Hz \\
+        Regulatory limit & TDD & 5\pct{} \\
+        Grid voltage (line-to-line/RMS) & $V_{LL}$ & 400 V \\
+        Rated current & $I_{nom}$ & 20 A \\
+        Fundamental frequency & $f_1$ & 50 Hz \\
+        T-Type SiC module & --- & CHB011M12GM4T \\
+        \bottomrule
+    \end{tabular*}
+    \egroup
+    \label{tab:parametros}
+\end{table}
+
 In each transition only the device that switches under voltage contributes
 losses, so it is enough to account for those events: one turn-on per $\gamma_i$
 and one turn-off per $\gamma_{i+d}$. Since the phase current is sinusoidal, the switched current is proportional to $\sin(\gamma_i-\varphi)$ at turn-on and to $\sin(\gamma_{i+d}-\pi-\varphi)$ at
@@ -622,33 +653,6 @@ between $-180^\circ$ and $180^\circ$.  The whole procedure takes about 45~min.
 % Pendiente: verificar como se impuso la continuidad a lo largo de phi en
 % Julia (o si no se impuso, porque la re-siembra con histeresis lo cubre).
 
-\begin{table}[!t]
-    \centering
-    \caption{System parameters considered.}
-    \bgroup
-    \def\arraystretch{1.0}
-    % \rowcolor desborda la columna por ~2.5pt con el \tabcolsep por defecto.
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcr@{}}
-        \toprule
-        Parameter & Symbol & Value \\ \midrule
-        Rated power & $P_{nom}$ & 10 kW \\
-        DC-link voltage & $V_{dc}$ & 750 V \\
-        Pulses per half-cycle & $d$ & 19 \\
-        Switching frequency per device & $f_{sw}$ & 950 Hz \\
-        Filter inductances & $L_1 = L_2$ & 1 mH \\
-        Filter capacitor & $C$ & 46 $\mu$F \\
-        Resonance frequency & $f_{res}$ & 1050 Hz \\
-        Regulatory limit & TDD & 5\pct{} \\
-        Grid voltage (line-to-line/RMS) & $V_{LL}$ & 400 V \\
-        Rated current & $I_{nom}$ & 20 A \\
-        Fundamental frequency & $f_1$ & 50 Hz \\
-        T-Type SiC module & --- & CHB011M12GM4T \\
-        \bottomrule
-    \end{tabular*}
-    \egroup
-    \label{tab:parametros}
-\end{table}
 
 
 \subsection{Control and Pattern Generation}
