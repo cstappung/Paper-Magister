@@ -640,3 +640,27 @@ responde. (Agregada a CLAUDE.md.)
   semiciclos" (eso es HWS) y atribuia a [12] soluciones fuera de QWS sin
   confirmar; V-E (Angles) en el codigo es barrera log + fraccion a la
   frontera + proyecciones alternadas (clamp_angles).
+
+### Ronda 1, v2 (respuestas a los pedidos de informacion)
+
+- PPT del autor "Conversor T-Type" (formulas como imagenes, laminas 6-13):
+  J_i = |Delta_i/2 - (sin 2g_{i+d} - sin 2g_i)/4| con Delta_i = g_{i+d}-pi-g_i
+  (sin G); P_con = c*sum J_i^2 = c||J||^2 con c = I^2 R_on;
+  S_i = E_on sin g_i - E_off sin g_{i+d}, E_sw = ||S||^2; FO
+  x_e'Qx_e - l*c||T||^2 + l||S||^2 + lu||dg||^2 (sin 1/2, c afuera);
+  B_P, B_S y W, rhs como en el paper. Q = diag(g_n^2)/I_L^2, Q[0,0] =
+  Q[1,1] = 100. Con eso se reescribieron III3, V5 (V-C con normas al
+  cuadrado) y V6 (opcion A: c afuera, como el PPT).
+- Estrategia de comparacion: NO es SV-GDPWM sino la DPWM de J.-H. Park y
+  K.-B. Lee, "Performance improvement for reduction of resonance in a
+  grid-connected inverter system using an improved DPWM method", Energies
+  11(1):113, 2018, doi 10.3390/en11010113 (portadora, offset de 60 grados
+  mas sexto armonico, enclavamiento suave de 30 grados, NPC con LCL).
+  Items VI5 (descripcion y cita, reemplaza hava_gdpwm) y VI11 (renombrar
+  SV-GDPWM a DPWM en todo el texto; las figuras las cambia el autor).
+  Pregunta abierta en VI5: el enclavamiento, centrado en la corriente o en
+  la tension.
+- Puntos verdes del PDF: notas personales del autor, sin accion.
+- Prueba: con todas las propuestas aplicadas el paper compila sin overfull
+  (13 paginas). Al aplicar: VI11 (renombre global) va al final, y C4
+  reemplaza a C1-C3.
