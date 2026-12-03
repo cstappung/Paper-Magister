@@ -664,3 +664,24 @@ responde. (Agregada a CLAUDE.md.)
 - Prueba: con todas las propuestas aplicadas el paper compila sin overfull
   (13 paginas). Al aplicar: VI11 (renombre global) va al final, y C4
   reemplaza a C1-C3.
+
+### Ronda 1 aplicada y ronda 2
+
+- Respuestas del autor en `docs/revision/respuestas_ronda1.txt`. Aplicados
+  con `docs/revision/aplicar.py` (texto anterior en \old, o comentado si es
+  ecuacion): A1-A3, I1-I3, I5-I7, II1-II4, III1-III5, IV1-IV2, V1, V2, V4-V7,
+  V9-V11, VI1-VI4, VI6, VI8-VI10, C1, C2. Manual: VI9 (se borro la tabla
+  tab:comparacion), VI5 con el pedido del autor: se mantiene el nombre
+  SV-GDPWM, descrito como adaptacion de la DPWM de Park y Lee generalizada
+  por el autor (cita park_dpwm, se saco hava_gdpwm). VI11 (renombrar) no.
+- Compila sin overfull, 13 paginas, figuras igual de repartidas; tambien
+  compila con los \old visibles (15 paginas).
+- Ronda 2 (`docs/revision/ronda2.json`, 7 items): I9 (explicacion de MP3C
+  y frase), V3 (conjunto H = N \ {1}; no N_h porque N_h = 17 ya existe),
+  V8 (sacar el parrafo azul de los residuos cuadraticos, interpretacion a
+  confirmar), VI5 (confirmar que la generalizacion centra el enclavamiento
+  en la corriente), VI7 (resultados sin los 2.5 W y con el offset), C4
+  (conclusiones en prosa con cifras experimentales e incluye C3: "a
+  classical OPP ... cannot access") y L1 (tamano de la LUT en el inicio de
+  la Seccion V; los numeros de la captura del autor no calzan con el paper:
+  25 phi, 9 M y 38 angulos; opcion B recalculada: 760 kB -> 76 TB vs 34 kB).

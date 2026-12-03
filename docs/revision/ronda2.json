@@ -1,0 +1,132 @@
+{
+ "ronda": 2,
+ "fecha": "2026-12-03",
+ "titulo": "Lo que quedo abierto de la ronda 1 y el dato de la LUT",
+ "items": [
+  {
+   "id": "I9",
+   "pag": 2,
+   "seccion": "Introduction",
+   "tipo": "cambio",
+   "imgs": [
+    "img/I9.jpg"
+   ],
+   "marca": "Ronda 1: \"Verificar esto\" (MP3C). Tu respuesta: \"Como funciona este loop y todo por favor, a ver si vale ponerlo\".",
+   "entendi": "Explicar MP3C y decidir si se deja la cita.",
+   "original": "The third modifies a precomputed pattern in\nclosed loop, as in model predictive pulse pattern control\n\\cite{geyer_mp3c,dorfling_gp3c}.",
+   "propuesta": "The third modifies a precomputed pattern online, as in model predictive pulse pattern control, which shifts the switching instants of the OPP to track its optimal flux trajectory \\cite{geyer_mp3c,dorfling_gp3c}.",
+   "nota": "Como funciona MP3C (Geyer 2012): el OPP de la tabla define una trayectoria optima del flujo del convertidor (la integral de la tension). En cada muestra el controlador mide el error entre el flujo real y esa trayectoria, y para corregirlo desplaza un poco los instantes de conmutacion que vienen dentro de un horizonte corto. El desplazamiento sale de un QP chico, y solo se aplica lo que cae en la muestra actual (horizonte deslizante). Asi se tiene control en lazo cerrado rapido sin perder el espectro del OPP. Dorfling 2022 (GP3C) lo generaliza con un modelo de pequena senal.\n\nPor que conviene dejarlo: es la referencia clasica de \"modificar en linea un OPP precalculado\", la misma familia que tu RT-OPP. Un revisor que conozca OPP la va a esperar. La diferencia con tu trabajo es que MP3C corrige el seguimiento (control de corriente o flujo), no recupera el cumplimiento armonico ni considera perdidas, y eso ya lo dice la frase final del parrafo (\"None of these online schemes accounts for the converter losses...\").\n\nLa propuesta solo agrega que hace (desplaza instantes para seguir la trayectoria). Si prefieres dejarla como estaba, marca \"No cambiar\".",
+   "opciones": []
+  },
+  {
+   "id": "V3",
+   "pag": 6,
+   "seccion": "II-B y V-B. Conjunto de armonicos",
+   "tipo": "cambio",
+   "imgs": [
+    "img/V3.jpg"
+   ],
+   "marca": "Ronda 1: \"n in N, n >= 5\" marcado. Tu respuesta: \"Eso, decir N_h con n distinto de 1, algo un poco mas formal\".",
+   "entendi": "Definir el conjunto de los armonicos sin la fundamental y sumar sobre el.",
+   "original": "\\sqrt{\\sum_{n\\in\\mathcal{N},\\,n\\geq5} \\left(\\hat{v}_n\\,g_n\\right)^2}",
+   "propuesta": "\\sqrt{\\sum_{n\\in\\mathcal{H}} \\left(\\hat{v}_n\\,g_n\\right)^2}",
+   "nota": "Uso H y no N_h porque N_h ya es el numero de armonicos controlados (17) en la Seccion V y la Tabla IV. Abajo: la definicion y la misma suma en (12).",
+   "ver_antes": "I_{TDD}=\\frac{100\\%}{I_{nom}}\\sqrt{\\sum_{n\\in\\mathcal{N},\\,n\\geq5}\\left(\\hat{v}_n\\,g_n\\right)^2}",
+   "ver_despues": "I_{TDD}=\\frac{100\\%}{I_{nom}}\\sqrt{\\sum_{n\\in\\mathcal{H}}\\left(\\hat{v}_n\\,g_n\\right)^2},\\qquad \\mathcal{H}=\\mathcal{N}\\setminus\\{1\\}",
+   "extras": [
+    {
+     "donde": "Definicion, despues de (2)",
+     "original": "$\\mathcal{N}=\\{1,5,7,11,\\dots,49\\}$ is the set of odd, non-triplen orders\nbelow the 50th: triplen harmonics do not flow in the line currents of the\nthree-wire connection, and IEEE~519 bounds the distortion up to the 50th order.",
+     "propuesta": "$\\mathcal{N}=\\{1,5,7,11,\\dots,49\\}$ is the set of odd, non-triplen orders below the 50th, and $\\mathcal{H}=\\mathcal{N}\\setminus\\{1\\}$ the set of its harmonic orders: triplen harmonics do not flow in the line currents of the three-wire connection, and IEEE~519 bounds the distortion up to the 50th order."
+    },
+    {
+     "donde": "Ecuacion (12)",
+     "original": "\\sqrt{\\sum_{\\substack{n\\in\\mathcal{N}\\\\ n\\geq5}}",
+     "propuesta": "\\sqrt{\\sum_{n\\in\\mathcal{H}}"
+    }
+   ],
+   "opciones": []
+  },
+  {
+   "id": "V8",
+   "pag": 7,
+   "seccion": "V-D. Local Quadratic Problem",
+   "tipo": "eliminar",
+   "imgs": [
+    "img/V8.jpg"
+   ],
+   "marca": "Ronda 1: azul \"Genial esto, solo revisar que estamos bien\". Tu respuesta: \"Lo que esta en azul arriba de eso quiero sacarlo, ve si hay que cambiar algo al sacarlo\".",
+   "entendi": "Sacar el parrafo marcado en azul (por que el paso minimiza sobre todo la conduccion). Si te referias a otra cosa, dimelo en \"Proponer otra cosa\".",
+   "original": "The quadratic residuals of \\eqref{eq:rt_fo} do not preserve the relative\nweight of the two loss mechanisms. The gradient of a squared residual is\nproportional to the residual itself: the conduction term enters the step\nwith $c\\,t_i^0$ instead of the factor $c/\\pi$ of \\eqref{eq:pcond_final}, and the\nswitching term with $e_i^0$, of the order of $E_{on}$, instead of the factor\n$2f_1I_{cond}$ of \\eqref{eq:p_sw}. Although switching accounts for a\nsignificant share of the losses, the switching term is thus weighted\nseveral orders of magnitude below its actual share, so the online stage\nminimizes mainly the conduction losses, whereas the switching losses, with\na number of events fixed by $d$, remain close to those of the table.",
+   "propuesta": "",
+   "nota": "Que cambia al sacarlo: el parrafo queda empezando en \"Since the table already minimizes (7) and (8) at its nodes, the losses change little around them, and lambda_l mainly sets the trade-off...\", que se sostiene solo. Nada mas en el paper cita esa explicacion. Lo unico que se pierde es la razon de que el paso en linea casi no mueva las perdidas de conmutacion; si un revisor pregunta, se puede recuperar. No hace falta otro cambio.",
+   "opciones": []
+  },
+  {
+   "id": "VI5",
+   "pag": 9,
+   "seccion": "VI-D. Loss Comparison",
+   "tipo": "info",
+   "imgs": [
+    "img/VI5.jpg"
+   ],
+   "marca": "Ronda 1, tu respuesta: \"Me gustaria que lo llames SV-GDPWM y expliques que en el fondo es una adaptacion del que propone el paper, pero generalizado por mi, por eso el SV que le agregue yo\".",
+   "entendi": "Ya aplicado asi. Confirma el texto, en especial lo de la corriente.",
+   "original": "a space-vector generalized\ndiscontinuous PWM (SV-GDPWM) at 4050~Hz. SV-GDPWM adapts the discontinuous PWM\nof \\cite{park_dpwm}, which adds a sixth-harmonic offset to the carrier\nreferences so that each phase is softly clamped to P or N, and generalizes\nit so that the clamping interval is centered on the peak of the phase\ncurrent.",
+   "nota": "Quedo con la cita a Park y Lee (Energies 2018) y se saco la de Hava (GDPWM 1998). Lo que no se de tu implementacion: escribi que tu generalizacion centra el enclavamiento en el peak de la CORRIENTE (asi lo decia el paper antes y lo usan las explicaciones de perdidas). Si en realidad lo centras en otra cosa (tension, o un angulo que depende del factor de potencia), dime en que consiste tu generalizacion y lo corrijo. Si esta bien, \"Entendido, ok\".",
+   "opciones": [],
+   "propuesta": ""
+  },
+  {
+   "id": "VI7",
+   "pag": 10,
+   "seccion": "VI-D. Loss Comparison",
+   "tipo": "cambio",
+   "imgs": [
+    "img/VI7.jpg"
+   ],
+   "marca": "Ronda 1: \"Necesito esto mas concreto, mas como una victoria\". Tu respuesta: \"Esta bien pero mejor no poner eso de los 2.5 W a Id 15, y en vez de menos del predicho, di algo con un offset de perdidas que se explicara mas adelante\".",
+   "entendi": "Sin los 2.5 W, y la diferencia con el modelo atribuida a un offset que se explica en el parrafo siguiente.",
+   "original": "Figs.~\\ref{fig:comp_gdpwm} and~\\ref{fig:comp_pwm} compare the model with\nmeasurements on the 10~kW prototype at eight operating points, with the RT-OPP\n(Section~\\ref{subsec:setup}).\nThe RT-OPP yields the\nlowest measured losses at every point. Against SV-GDPWM, the\nmeasured reduction is 41.9\\pct{} on average, against the 36.0\\pct{}\npredicted by the model, and it exceeds the prediction at seven of the\neight points, reaching 47.9\\pct{} at $I_d = 10$~A and $I_q = 0$, where the\nmodel predicts 36.2\\pct{}. Against PWM, it is 11.4\\pct{} on average and\nreaches 18.8\\pct{} at $I_d = 15$~A, where the model predicts 30.7\\pct{};\nin absolute terms, the RT-OPP saves 2.5~W at that point, against 3.7~W\npredicted.",
+   "propuesta": "Figs.~\\ref{fig:comp_gdpwm} and~\\ref{fig:comp_pwm} compare the model with measurements on the 10~kW prototype at eight operating points. The RT-OPP yields the lowest measured losses at every point. Against SV-GDPWM, it reduces the measured losses by 41.9\\pct{} on average and by up to 47.9\\pct{}, beyond the 36.0\\pct{} predicted by the model at seven of the eight points. Against PWM, it saves 11.4\\pct{} on average and up to 18.8\\pct{} at $I_d = 15$~A; the gap with the model comes from a loss offset between measurement and model, discussed next.",
+   "opciones": [],
+   "nota": ""
+  },
+  {
+   "id": "C4",
+   "pag": 13,
+   "seccion": "VII. Conclusions",
+   "tipo": "cambio",
+   "imgs": [
+    "img/C.jpg",
+    "img/C4a.jpg"
+   ],
+   "marca": "Ronda 1, tus respuestas. C3: \"Creo que deberias decir que OPP clasico no puede acceder, mas que no lo usa\". C4: \"Esta bien la propuesta, pero dices 34 % menos que PWM, supongo que es lo simulado; los datos que importan para la conclusion son los experimentales. Y no me convence del todo esta conclusion tipo listado primero, segundo, tercero, cuarto\".",
+   "entendi": "Conclusiones nuevas en prosa (sin \"primero, segundo...\"), con las cifras experimentales y \"a classical OPP ... cannot access\". Incluye C3.",
+   "original": "This work presented a multipolar OPP formulation with half-wave symmetry for a\nthree-level T-Type inverter with SiC devices, aimed at directly minimizing the\nconverter losses under a regulatory TDD constraint. The virtual angle, together\nwith the replacement of the integer level constraint by two linear inequalities\non the angles, allows the problem to be posed as a purely continuous nonlinear\nprogram, suitable for gradient-based solvers: with Ipopt in Julia, the\ncomplete $(M,\\varphi)$ table with $d=19$ is obtained in about 45~min without\nany mixed-integer or global search. On that basis, analytical conduction and\nswitching loss models were derived as a function of the virtual angles, so far\nunavailable for this topology, with a decomposition that resolves the\nindeterminacy of the integration limits without losing the differentiability\nthat the optimizer requires.\n\\old{\\dots\\ the complete pattern set, including the 1000-point LUT, is\nobtained in under 8~min \\dots}\n\nThe off-line patterns were complemented with a real-time optimizer that\nperforms one Gauss--Newton iteration per update. Starting from the table, it\nrestores compliance with the individual IEEE~519 limits within one\nfundamental period under grid background distortion, while it keeps minimizing the losses: at 5~kW, compensating a\nfifth harmonic of 8\\pct{} in the grid voltage reduces the measured losses\nby 6.3\\pct{}.\nThe resulting pattern exhibits the lowest total losses over the whole operating range while\nmeeting IEEE~519, with mean reductions of 36\\pct{} with respect to SV-GDPWM at\n4050~Hz and 34\\pct{} with respect to PWM at 2850~Hz according to the loss\nmodel. The gain comes mainly from switching, and the conduction losses of the OPP are also lower over most of the range. Measurements on a 10~kW grid-connected T-Type\nprototype confirm the reduction with respect to SV-GDPWM, 42\\pct{} on average,\nwhereas with respect to PWM it is smaller, 11\\pct{} on average and up to\n19\\pct{}, mainly because the OPP, switching at a lower frequency, carries a\nlarger current ripple, which the simplified loss model neglects. Including\nthe current ripple and switching energies measured on the prototype in the\nloss model, and constraining the ripple in the off-line problem, is left\nfor future work. The\noff-line optimizer drives the current distortion to the regulatory limit and\nno further, converting the resulting margin into a loss reduction that a\ncarrier-based scheme cannot access, since its harmonic performance is a\nby-product of the carrier frequency rather than a specification. The\nreal-time stage then lowers the distortion to about one third of the limit\nat almost no cost in losses, which leaves room for grid background\nharmonics.",
+   "propuesta": "This work presented a loss-minimizing multipolar OPP for a grid-connected three-level SiC T-Type converter, together with a real-time stage that keeps it compliant with IEEE~519, and validated both on a 10~kW prototype. Replacing the integer level constraint by two linear inequalities on the virtual angles turns the multipolar OPP into a purely continuous nonlinear program, and the conduction and switching loss models of the T-Type, expressed directly in the virtual angles, let the optimizer minimize the losses explicitly: with Ipopt in Julia, the complete $(M,\\varphi)$ table with $d=19$ is obtained in about 45~min, without any mixed-integer or global search.\n\nThe measurements confirm the benefit of this formulation. At equal harmonic compliance, the RT-OPP yields the lowest losses at every measured operating point, 42\\pct{} below SV-GDPWM on average and up to 48\\pct{}, and 11\\pct{} below PWM on average and up to 19\\pct{}. The off-line optimizer spends the whole distortion margin allowed by the standard on reducing the losses, a margin that a classical OPP, which minimizes the distortion, cannot access. The real-time optimizer, with one Gauss--Newton iteration per update, then restores compliance with the individual IEEE~519 limits within about one fundamental period under grid background distortion: it lowers the measured current TDD from 29.5 to 3.9\\pct{}, and compensating a fifth harmonic of 8\\pct{} also reduces the measured losses by 6.3\\pct{}.\n\nThe gain against PWM is smaller than the model predicts, mainly because the OPP, switching at a lower frequency, carries a larger current ripple, which the simplified loss model neglects. Including the ripple and the switching energies measured on the prototype in the loss model, and constraining the ripple in the off-line problem, is left for future work.",
+   "nota": "Tres parrafos: (1) que se hizo y por que la formulacion es buena (continua, modelo de perdidas, 45 min); (2) los resultados experimentales como la prueba de los aportes, incluido el margen que el OPP clasico no puede aprovechar y la compensacion con su 6.3 %; (3) la limitacion (rizado) y el trabajo futuro. Las reducciones del modelo (36 y 34 %) ya no aparecen. C1 y C2 (aplicados en la ronda 1) quedan absorbidos.",
+   "opciones": []
+  },
+  {
+   "id": "L1",
+   "pag": 6,
+   "seccion": "V. Real-Time Implementation (nuevo)",
+   "tipo": "cambio",
+   "imgs": [
+    "img/LUT.jpg"
+   ],
+   "marca": "Tu pedido: \"proponer donde incorporar un dato importante sobre los tamanos de LUT que se ahorra un RT-OPP\" (captura con la tabla).",
+   "entendi": "Agregar el dato al inicio de la Seccion V, justo donde se dice que la tabla no cubre la distorsion de la red: es el argumento de por que hace falta el RT-OPP.",
+   "original": "and may even violate the harmonic limits.",
+   "propuesta": "and may even violate the harmonic limits. Storing patterns that also cover the grid background distortion is not viable: a table of 200 modulation indices takes 44.5~kB, but adding the amplitudes of the 5th, 7th, 11th and 13th harmonics with a resolution of 0.01 multiplies its size by $10^8$, to about 4~TB, whereas the RT-OPP only needs a coarse table of 2.2~kB.",
+   "opciones": [
+    {
+     "titulo": "B: numeros recalculados con la tabla del paper",
+     "texto": "and may even violate the harmonic limits. Storing patterns that also cover the grid background distortion is not viable: with the 38 angles of each pattern in single precision, a table of 25 current displacement angles and 200 modulation indices takes 760~kB, but adding the amplitudes of the 5th, 7th, 11th and 13th harmonics with a resolution of 0.01 multiplies its size by $10^8$, to about 76~TB, whereas the RT-OPP only needs the coarse table of Section~\\ref{sec:implementacion}, of 34~kB."
+    }
+   ],
+   "nota": "Ubicacion: inicio de la Seccion V (alternativa: en la introduccion, tras la frase de [20] \"Precomputing the patterns for a known distortion is of limited use...\"; si la prefieres ahi, dimelo).\n\nOjo con los numeros de tu captura, no calzan con el paper:\n- El paper dice que la LUT tiene 25 angulos phi (no 12) y M de 0.83 a 0.9; en el archivo son 9 valores de M (no 10).\n- Cada patron tiene 2d = 38 angulos por la simetria de media onda, no 19.\n- 12 x 19 x 200 = 45,600 \"bytes\" supone 1 byte por angulo; con precision simple son 4 bytes.\n- Solo cuenta las amplitudes de los armonicos; con sus fases el factor seria aun mayor (10^16).\n\nLa opcion A usa tus numeros tal cual; la B los recalcula con la tabla real: 25 x 200 x 38 x 4 B = 760 kB, por 10^8 = 76 TB, y la LUT del RT-OPP es 25 x 9 x 38 x 4 B = 34 kB. La conclusion es la misma (kB contra TB). Si quieres otros supuestos, dimelos."
+  }
+ ]
+}

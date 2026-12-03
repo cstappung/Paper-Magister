@@ -524,6 +524,11 @@ item(id='VI11', pag=9, seccion='VI-D. Loss Comparison', tipo='cambio', imgs=[cro
      original='SV-GDPWM', propuesta='DPWM',
      nota='Son %d apariciones en texto, captions, tabla, abstract y conclusiones; se cambian todas. Las figuras 6, 7 y 8 tambien dicen SV-GDPWM en sus rotulos: esas las cambias tu en las figuras.' % s.count('SV-GDPWM'))
 
+# cambios de palabras: sin \old
+for _i in ('I1', 'I2', 'I3', 'IV1', 'V1', 'V2', 'VI6', 'C1', 'C2'):
+    por_id(_i)['sin_old'] = True
+por_id('VI11')['global'] = True
+
 # VI11 va justo despues de VI5
 _v = por_id('VI11'); items.remove(_v); items.insert(items.index(por_id('VI5')) + 1, _v)
 

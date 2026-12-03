@@ -121,26 +121,29 @@ distortion limits of IEEE~519, together with a real-time refinement that
 keeps the pattern compliant during operation. Conduction and switching loss
 models are derived as functions of the virtual angles, and the integer level
 constraint is replaced by linear inequalities, which turns the off-line
-design into a continuous nonlinear program. The resulting patterns are
-stored in a lookup table indexed by the modulation index and the current
-displacement angle, and are refined online by a sequential quadratic program
-that performs one Gauss--Newton iteration per 200~$\mu$s control period and
-enforces the individual harmonic limits through adaptive weights, also under
-grid background distortion estimated by a harmonic observer. Over the
-operating range, the loss model predicts mean reductions of the total losses
-of 36\pct{} with respect to SV-GDPWM at 4050~Hz and 34\pct{} with respect to
-PWM at 2850~Hz. Measurements on a 10~kW prototype yield 42\pct{} and
-11\pct{} (up to 19\pct{}), respectively, the smaller gain against PWM being
-due mainly to the larger current ripple of the OPP. With fifth and seventh
-harmonics of 8\pct{} in the grid voltage, the real-time stage lowers the
-current total demand distortion (TDD) from 29.5 to 3.9\pct{} within about
-one fundamental period.
+design into a continuous nonlinear program. The patterns are stored in a lookup table and refined online by a sequential quadratic program that performs one Gauss--Newton iteration per update and enforces the individual harmonic limits, also under grid background distortion. Measurements on a 10~kW prototype show mean loss reductions of 42\pct{} with respect to SV-GDPWM at 4050~Hz and 11\pct{}, up to 19\pct{}, with respect to PWM at 2850~Hz, at equal harmonic compliance. Under grid background harmonics, the real-time stage restores compliance within about one fundamental period, lowering the measured current total demand distortion (TDD) from 29.5 to 3.9\pct{}, and compensating a fifth harmonic of 8\pct{} also reduces the measured losses by 6.3\pct{}.
 \old{In grid-connected converters operating at low switching frequency,
 carrier-based modulation schemes degrade the quality of the injected
 current. This paper presents a multipolar optimal pulse pattern (OPP)
 formulation \dots\ subject to the total demand distortion (TDD) limit of
 the IEEE~519 standard. [\dots] and measurements on a 10~kW prototype yield
 33\pct{} and 8\pct{} (up to 14\pct{}), respectively.}
+\old{[A1] The resulting patterns are
+stored in a lookup table indexed by the modulation index and the current
+displacement angle, and are refined online by a sequential quadratic program
+that performs one Gauss--Newton iteration per 200~$\mu$s control period and
+enforces the individual harmonic limits through adaptive weights, also under
+grid background distortion estimated by a harmonic observer.}
+\old{[A2] Over the
+operating range, the loss model predicts mean reductions of the total losses
+of 36\pct{} with respect to SV-GDPWM at 4050~Hz and 34\pct{} with respect to
+PWM at 2850~Hz. Measurements on a 10~kW prototype yield 42\pct{} and
+11\pct{} (up to 19\pct{}), respectively, the smaller gain against PWM being
+due mainly to the larger current ripple of the OPP.}
+\old{[A3] With fifth and seventh
+harmonics of 8\pct{} in the grid voltage, the real-time stage lowers the
+current total demand distortion (TDD) from 29.5 to 3.9\pct{} within about
+one fundamental period.}
 
 \end{abstract}
 
@@ -173,12 +176,11 @@ path, which at low switching frequency translates into lower total losses.
 With silicon devices, the break-even point between the two lies between 10
 and 15~kHz \cite{alemi_ttype}, and it shifts upwards with SiC, whose switching
 energies are much lower than those of an equivalent IGBT
-\cite{yang_sic_gan}: the thermal balance tilts
-towards conduction, which is where the T-Type outperforms the NPC. Restricting
+\cite{yang_sic_gan}. The thermal balance therefore tilts towards conduction, which is where the T-Type outperforms the NPC. Restricting
 the modulation to single-level transitions, forbidding the direct step between
 $+1$ and $-1$, makes every transistor switch while blocking half of the DC link,
 so that the switching losses match those of the NPC and the conduction advantage
-is preserved. The usual objection, that $S_1$ and $S_4$ must withstand the full
+is preserved. The usual objection, that the outer switches must withstand the full
 DC link, only matters when the link voltage exceeds what a single device can block
 and forces the use of devices in series: with 750~V DC and 1.2~kV SiC MOSFETs a single
 device blocks it with margin, and the growing availability of higher-voltage SiC
@@ -189,36 +191,39 @@ Modulation techniques are grouped into carrier-based, space-vector and
 programmed schemes. The first two are well suited to medium-to-high switching
 frequencies, but in high-power converters, which operate at low frequencies to
 limit their losses, they generate low-order harmonics and degrade the current
-quality; below about 1~kHz, programmed modulation offers a superior harmonic
+quality; below about 1~kHz, the range of this work, programmed modulation offers a superior harmonic
 performance \cite{zhang_hpm,tsekouras_tpel}. Selective harmonic elimination
 (SHE) cancels a set of low-order harmonics, and its variants mitigate
 \cite{franquelo_shm} or control \cite{zhou_shc} them to meet grid codes, at
 the cost of solving transcendental equations \cite{wang_review}. Optimal pulse
 patterns (OPPs) instead minimize the whole weighted harmonic spectrum and are
 nowadays computed by nonlinear programming \cite{birth_genopp,geyer_bounded}.
-For grid-connected converters, the transfer function of the LCL filter can be
+Grid-connected converters are usually interfaced through an LCL filter, whose transfer function can be embedded in the OPP problem so that the distortion is minimized directly on the grid current \cite{rahmanpour_lcl}.
+\old{[I5] For grid-connected converters, the transfer function of the LCL filter can be
 embedded in the OPP problem, so that the distortion is minimized directly on
-the grid current \cite{rahmanpour_lcl}.
+the grid current \cite{rahmanpour_lcl}.}
 
-The generalized OPP proposed in \cite{birth_genopp} removes the constraint that
-restricts switching to positive transitions during the positive half-cycle and
-to negative ones during the negative half-cycle. This formulation, known as
-multipolar modulation, significantly enlarges the feasible space and enables TDD
-reductions of up to one third with respect to the traditional formulation for
-the same number of angles. That additional margin can be reinvested in reducing
+Multipolar modulation \cite{birth_genopp} allows both positive and negative transitions in each half-cycle, which enlarges the feasible space and reduces the TDD by up to one third for the same number of angles. That additional margin can be reinvested in reducing
 the losses while keeping the TDD within the regulatory limit. Along this line,
 recent works embed the conduction and switching losses
 \cite{koukoula_ecce23,geyer_bounded} or the junction temperatures
 \cite{dorfling_thermal,koukoula_junction} in the OPP problem, using the
 virtual angle concept \cite{perez_basante_hws} to eliminate the integer
 variables associated with the switching positions \cite{koukoula_junction}.
-These formulations, however, target medium-voltage NPC converters with
-integrated gate-commutated thyristors (IGCTs). Although detailed NPC versus
+These formulations, however, target medium-voltage NPC converters with silicon devices. Although detailed NPC versus
 T-Type loss comparisons are available \cite{lee_npc_ttype,alemi_ttype}, no
 T-Type loss model expressed as a function of the angles and embedded in the
 optimization has been reported, and even less so with SiC devices, whose
 split between conduction and switching differs from that of the silicon
 devices considered there.
+\old{[I6] The generalized OPP proposed in \cite{birth_genopp} removes the constraint that
+restricts switching to positive transitions during the positive half-cycle and
+to negative ones during the negative half-cycle. This formulation, known as
+multipolar modulation, significantly enlarges the feasible space and enables TDD
+reductions of up to one third with respect to the traditional formulation for
+the same number of angles.}
+\old{[I7] These formulations, however, target medium-voltage NPC converters with
+integrated gate-commutated thyristors (IGCTs).}
 
 OPPs are computed off-line under nominal conditions and stored in a lookup
 table, so they lose optimality between table entries and whenever the
@@ -254,7 +259,7 @@ The contributions of this work are the following:
     angles.
     \item An analytical conduction and switching loss model for the
     three-level T-Type with SiC devices, expressed directly as a function of the virtual angles and therefore continuous and differentiable.
-    \item A real-time refinement of the OPP based on a sequential quadratic program with one Gauss-Newton iteration per update, whose objective combines the current TDD and the losses and whose Hessian is positive definite by construction.
+    \item A real-time refinement of the OPP based on a sequential quadratic program with one Gauss-Newton iteration per update, whose objective combines the current TDD and the losses.
     % Punto nuevo: depende de los resultados experimentales, que aun faltan.
     \item The experimental validation of the complete scheme, off-line
     patterns and online refinement, on a 10~kW, 750~V grid-connected SiC
@@ -279,21 +284,23 @@ The contributions of this work are the following:
 % ============================ S3 ========================================
 \section{Multipolar Harmonic Formulation}
 
-This section poses the multipolar pattern as a continuous optimization variable:
+This section formulates the multipolar pattern as a continuous optimization problem. It first selects the symmetry, then writes the Fourier coefficients in terms of the virtual angles, replaces the integer level constraint by linear inequalities and, finally, describes the LCL filter that weights the harmonics.
+\old{[II1] This section poses the multipolar pattern as a continuous optimization variable:
 the symmetry is chosen first, the Fourier coefficients are then written in terms
 of the virtual angle, the integer level constraint is then replaced by
 linear inequalities on the angles, and finally the LCL filter that weights
-the harmonics is described.
+the harmonics is described.}
 
 \subsection{Multipolar Modulation and Choice of Symmetry}
 
-Half-wave symmetry (HWS) is adopted over quarter-wave symmetry (QWS). QWS
-enforces symmetry between half-cycles and restricts the search space, preventing
-the lower-distortion multipolar solutions reported in \cite{birth_genopp} from
-being reached; the full-wave alternative is discarded because it admits a DC
+Half-wave symmetry (HWS) is adopted over quarter-wave symmetry (QWS). QWS additionally imposes symmetry about the quarter period, which halves the number of free angles and excludes the asymmetric patterns that HWS can reach; the full-wave alternative is discarded because it admits a DC
 component, which would compromise the neutral-point balance. HWS doubles the
 number of variables to $2d$ angles, its only drawback, without altering the
 structure of the problem or introducing additional constraints.
+\old{[II2] QWS
+enforces symmetry between half-cycles and restricts the search space, preventing
+the lower-distortion multipolar solutions reported in \cite{birth_genopp} from
+being reached;}
 
 \subsection{Virtual Angle and Fourier Coefficients}
 
@@ -340,11 +347,12 @@ the following inequalities, which act directly on the angles, are proposed:
 \end{subequations}
 where $d$ is the number of pulses per half-cycle. The first prevents the maximum level
 from being exceeded and the second the minimum level, so that the feasible set is
-described exclusively by linear constraints on $\gv$. In the real-time stage, the
+described exclusively by linear constraints on $\gv$. 
+\old{[II3] In the real-time stage, the
 ordering inequalities are tightened by a minimum separation
 $\epsilon_{sep}=0.2^\circ$ between consecutive switching instants, which
 prevents zero-width pulses that would turn into direct transitions between
-the levels $+1$ and $-1$.
+the levels $+1$ and $-1$.}
 
 \subsection{LCL Filter}
 \label{sec:filtro}
@@ -358,12 +366,13 @@ resonance frequency is
 
 The resonance was placed at $f_{res}=1050$~Hz (21st harmonic):
 being a multiple of three, it is absent from the line currents, and its even
-neighbors are cancelled by half-wave symmetry. The 19th and 23rd harmonics,
-however, lie close enough to the resonance to be amplified by the filter,
-which makes them the most restrictive orders of the design. The capacitor
+neighbors are cancelled by half-wave symmetry.  The capacitor
 was chosen as small as possible to minimize the injected reactive power,
 and $L_1=L_2$, which minimizes the total inductance for a given $f_{res}$
 and with it the volume of the filter.
+\old{[II4] The 19th and 23rd harmonics,
+however, lie close enough to the resonance to be amplified by the filter,
+which makes them the most restrictive orders of the design.}
 
 % ============================ S4 ========================================
 \section{Loss Estimation}
@@ -387,11 +396,7 @@ expressed as
 \end{equation}
 where $I_{cond}$ is the amplitude of the converter current and
 $\varphi$, the current displacement angle, is the displacement between the
-fundamental of the modulated voltage and the converter current. It does not
-vanish under unity
-power factor at the point of common coupling because of the LCL capacitor,
-and it is computed from the power references through the LCL model,
-without measurements (Fig.~\ref{fig:control}).
+fundamental of the modulated voltage and the converter current. 
 \begin{table}[!t]
     \centering
     \caption{Per-leg conduction states of the three-level T-Type.}
@@ -409,11 +414,7 @@ without measurements (Fig.~\ref{fig:control}).
     \label{tab:estados_cond}
 \end{table}
 The proposed formulation groups the virtual angles into pairs
-$(\gamma_i,\gamma_{i+d})$: each pair bounds a pulse that starts at $\gamma_i$
-and ends at $\gamma_{i+d}-\pi$ (Fig.~\ref{fig:patron_opp}), during which
-either $S_1$ or $S_4$ conducts. Since multipolar pulses may have either
-polarity, it is not possible to determine a priori which of the two limits is
-larger, so the integral over the pulse must be taken in absolute value. For
+$(\gamma_i,\gamma_{i+d})$: each pair bounds a pulse between $\gamma_i$ and $\gamma_{i+d}-\pi$ (Fig.~\ref{fig:patron_opp}), during which either $S_1$ or $S_4$ conducts. Since either limit may come first, the integral over the pulse is taken in absolute value. For
 $S_2$ and $S_3$ the difficulty is different: their conduction intervals are
 not defined beforehand. A decomposition strategy is therefore adopted: the
 losses are first computed as if $S_2$ and $S_3$ conducted over the whole
@@ -421,11 +422,10 @@ period, and the contribution of the pulses, in which a single device replaces
 them, is then corrected. Since \eqref{eq:p_con} is proportional to
 $\sin^2(\gamma-\varphi)$, the integral over each pulse has the closed form
 \begin{equation}
-    t_i(\gv) = \big|\,G(\gamma_{i+d}-\pi-\varphi) - G(\gamma_i-\varphi)\,\big|,
-    \quad G(\theta) = \frac{\theta}{2}-\frac{\sin 2\theta}{4},
+        t_i(\gv) = \left|\frac{\Delta_i}{2}-\frac{\sin 2(\gamma_{i+d}-\varphi)-\sin 2(\gamma_i-\varphi)}{4}\right|,
     \label{eq:t_i}
 \end{equation}
-where $G$ is a primitive of $\sin^2\theta$. Within a pulse, $S_2+S_3$ would
+where $\Delta_i = \gamma_{i+d}-\pi-\gamma_i$ is the signed width of the pulse. Within a pulse, $S_2+S_3$ would
 conduct with twice the resistance of the single device that actually
 conducts, so each pulse removes half of the loss assigned to it by the
 full-period term. Since both half-cycles contribute equally under HWS, the
@@ -436,12 +436,23 @@ average over the period yields
 \end{equation}
 where $r_{ds,on}I_{cond}^2$ is the loss with $S_2$ and $S_3$ conducting over the
 whole period and the whole dependence on $\gv$ is concentrated in the sum.
-Since $G$ is monotonically increasing, $t_i$ is continuous in $\gv$ and
+Since the integrand is nonnegative, $t_i$ grows with the pulse width; it is continuous in $\gv$ and
 differentiable wherever the pulse width is nonzero.
 % Se reemplazo la regla de Simpson (eq:simpson) y las ecuaciones
 % eq:pcond_s2s3 y eq:pcond_total por la integral exacta. Los patrones
 % off-line de Julia se calcularon con Simpson: la diferencia sobre la LUT es
 % menor a 1.9 % de P_cond (0.06 W).
+\old{[III1] It does not
+vanish under unity
+power factor at the point of common coupling because of the LCL capacitor,
+and it is computed from the power references through the LCL model,
+without measurements (Fig.~\ref{fig:control}).}
+\old{[III2] each pair bounds a pulse that starts at $\gamma_i$
+and ends at $\gamma_{i+d}-\pi$ (Fig.~\ref{fig:patron_opp}), during which
+either $S_1$ or $S_4$ conducts. Since multipolar pulses may have either
+polarity, it is not possible to determine a priori which of the two limits is
+larger, so the integral over the pulse must be taken in absolute value.}
+% ANTES (III3, ronda 1): t_i = |G(g_{i+d}-pi-phi) - G(g_i-phi)|, G(theta) = theta/2 - sin(2theta)/4
 
 \begin{figure}[!t]
     \centering
@@ -456,11 +467,12 @@ Switching losses depend on the voltage and the current at the exact switching
 instant. Since every transition is single-level, the switched voltage is always
 $V_{dc}/2$. Table~\ref{tab:transiciones_zvs} summarizes, for positive phase
 current, which device incurs a loss in each transition and which one switches at
-zero voltage (zero voltage switching, ZVS). ZVS arises from the directionality
+zero voltage (zero voltage switching, ZVS). ZVS arises during the dead time between complementary gate signals: the current, whose direction is set by the load, commutates to the antiparallel diode of the incoming switch, which then turns on at nearly zero voltage and without losses. Moreover, the reverse recovery charge of the
+SiC diode is negligible, so that both contributions approach zero.
+\old{[III4] ZVS arises from the directionality
 of the current: if at the firing instant it already flows through the
 antiparallel diode, the diode keeps the switch voltage close to zero and the
-transistor switches without losses. Moreover, the reverse recovery charge of the
-SiC diode is negligible, so that both contributions approach zero.
+transistor switches without losses.}
 
 \begin{table}[!t]
     \centering
@@ -494,10 +506,7 @@ turn-off (Fig.~\ref{fig:patron_opp}), so that the switching power becomes
     \label{eq:p_sw}
 \end{multline}
 where $f_1$ is the fundamental frequency and the factor 2 accounts for the
-two half-cycles. The switching energies are fitted from the datasheet of the
-SiC module at the blocking voltage as $E_0+E'i$ and corrected for the gate
-resistance $R_G$: $E_{on}$ and $E_{off}$ are the slopes $E'$, and
-$P_{sw,0}=2f_1d\,(E_{on,0}+E_{off,0})$ is the part independent of $\gv$.
+two half-cycles. The switching energies are fitted linearly in the current from the datasheet of the SiC module, at the blocking voltage and for the gate resistance used: $E_{on}$ and $E_{off}$ are the slopes, and $P_{sw,0}$ collects the terms that do not depend on $\gv$.
 The magnitude also counts the events in the opposite half-cycle of the
 current, where the complementary device switches under voltage.
 \old{\[
@@ -514,6 +523,10 @@ differentiable in $\gv$.}
 %Since $\gamma_{i+d} \in [\pi,2\pi]$, the term
 %$\sin(\gamma_{i+d})$ is negative and the subtraction accumulates positive
 %contributions, consistent with the physics of the process.
+\old{[III5] The switching energies are fitted from the datasheet of the
+SiC module at the blocking voltage as $E_0+E'i$ and corrected for the gate
+resistance $R_G$: $E_{on}$ and $E_{off}$ are the slopes $E'$, and
+$P_{sw,0}=2f_1d\,(E_{on,0}+E_{off,0})$ is the part independent of $\gv$.}
 
 \begin{figure*}[t]
   \centering
@@ -742,7 +755,7 @@ $\delta$ and synchronized with the grid angle $\theta$ of the PLL.
 
 The harmonic observer is a Kalman filter \cite{kalman_filter} that
 estimates the background harmonics of the grid voltage from the measured
-$v_{abc}$, up to the 13th order and at the control rate of 5~kHz. Each
+$v_{abc}$, up to the 13th order and at the sampling rate of 5~kHz. Each
 estimated component is converted into the converter voltage that cancels the
 corresponding harmonic grid current, compensating the gain and phase of the
 LCL filter at that order, and is divided by $V_{dc}/2$, so that
@@ -750,14 +763,7 @@ $\mathbf{x}^\star_h$ is expressed in the same spectral units as the
 pattern.
 
 
-A critical point of the scheme is the continuity of the LUT: the sets of optimal
-solutions of an OPP exhibit discontinuities with respect to $M$, and an abrupt
-jump in the angles translates into a current transient that the $dq$ controller
-cannot compensate. Continuity is therefore not imposed a posteriori but within
-the optimization itself, through the last constraint of
-\eqref{eq:opp_propuesto}. Along $\varphi$ the table is not continuous;
-changes of $\varphi$ are handled by the real-time stage
-(Section~\ref{subsec:rt_con}).
+
 \old{In operation, the real-time stage reinforces it: each update starts
 from the previous angles with a step bounded by the proximal term, so
 changes of $M$ are followed without jumps between table entries, while a
@@ -777,6 +783,14 @@ hysteresis at the cell boundaries.}
 %  no chocar con los nombres de los interruptores S_1..S_4.
 %  Valores numericos tomados de RTOPP_D19.m.
 % =====================================================================
+\old{[IV2] A critical point of the scheme is the continuity of the LUT: the sets of optimal
+solutions of an OPP exhibit discontinuities with respect to $M$, and an abrupt
+jump in the angles translates into a current transient that the $dq$ controller
+cannot compensate. Continuity is therefore not imposed a posteriori but within
+the optimization itself, through the last constraint of
+\eqref{eq:opp_propuesto}. Along $\varphi$ the table is not continuous;
+changes of $\varphi$ are handled by the real-time stage
+(Section~\ref{subsec:rt_con}).}
 
 \newcounter{algcount}
 
@@ -793,15 +807,7 @@ harmonic spectrum and the loss model are linearized around the current
 angles $\gv$, a single Gauss--Newton (GN) step $\Delta\gv$ is computed,
 and the result is kept as the warm start of the next iteration. Convergence is thus obtained over time rather than
 within one call, which bounds the computation per control period $T_s$.
-The optimizer is implemented as a MATLAB Function block and executed on an
-OPAL-RT OP4510 with $T_s=200~\mu$s.
-\upd{Pendiente (autor): tiempo de ejecucion medido del optimizador en el
-OP4510 frente a $T_s = 200~\mu$s; agregarlo aqui y en el abstract.}
-The harmonic limits are not projected onto
-the linearized model; they enter the objective function (OF) as weights
-that adapt to the exact spectrum of the applied pattern. The LUT, addressed
-by both $M$ and $\varphi$, only provides the initial pattern and the
-re-seeding points. The procedure is summarized in Algorithm~\ref{alg:rtopp}.
+The optimizer is implemented as a MATLAB function and executed on an OPAL-RT OP4510 with $T_s=200~\mu$s. The harmonic limits are not projected onto the linearized model; they enter the objective function (OF) as weights that adapt to the exact spectrum of the applied pattern. The procedure is summarized in Algorithm~\ref{alg:rtopp}.
 This section first presents the OF of the local
 problem and then the constraint handling
 (Section~\ref{subsec:rt_con}). The parameters of the implementation are
@@ -857,14 +863,13 @@ listed in Table~\ref{tab:rt_param}.
         Controlled harmonics       & $N_h$                 & 17 \\
         Loss weight                & $\lambda_{\ell}$      & 0.01 \\
         Proximal weight            & $\lambda_u$           & 1 \\
-        TDD weight                 & $w_{\mathrm{TDD}}$    & 1 \\
+        
         Ripple weight              & $\lambda_r$           & 0.1 \\
         Harmonic-limit margin      & $\rho$                & 0.9 \\
         TDD margin                 & $\rho_T$              & 0.95 \\
         Weight bounds              & $[\theta_{\min},\theta_{\max}]$
                                    & $[0.05,\,10^3]$ \\
-        Barrier weight             & $\mu_B$               & $10^{-6}$ \\
-        Fraction to the boundary   & $\tau_B$              & 0.9 \\
+        
         Current in the loss model  & $I_{cond}$            & 20 A \\
         Gate resistance            & $R_G$                 & 22 $\Omega$ \\
         \bottomrule
@@ -929,7 +934,7 @@ weighting matrix
 \begin{align}
   \mathbf{Q} &= \mathrm{diag}\big(q_1\mathbf{I}_2,\ q_5\mathbf{I}_2,
                 \ \dots,\ q_{49}\mathbf{I}_2\big), \nonumber\\
-  q_n &= \big(w_{\mathrm{TDD}}+\theta_T+\theta_n\big)
+  q_n &= \big(1+\theta_T+\theta_n\big)
          \left(\frac{V_{dc}\,g_n}{2\,I_{nom}}\right)^{\!2},
   \qquad n\geq 5,
   \label{eq:rt_Q}
@@ -944,7 +949,8 @@ Since the LCL resonance lies at the 21st harmonic \eqref{eq:fres}, $g_n$
 peaks at $n = 19$ and $n = 23$, and these two entries dominate
 $\mathbf{Q}$.
 
-The harmonics above the 49th have no limit in \eqref{eq:tdd}, so the
+Since the harmonics above the 49th have no limit, the optimizer tends to move energy towards them, which barely affects the grid current but increases the converter-side ripple. Therefore, $\mathbf{x}$ and $\mathbf{J}$ are extended with the odd, non-triplen harmonics 53 to 97, with zero reference and fixed weight $\lambda_r(g_{c,n}/I_{nom})^2$ in $\mathbf{Q}$, where $g_{c,n}$ is the converter-side gain of the filter.
+\old{[V4] The harmonics above the 49th have no limit in \eqref{eq:tdd}, so the
 optimizer tends to move energy towards them. This is hardly visible in the
 grid current, attenuated by the LCL filter roughly as $1/n^3$, but it
 increases the converter-side ripple, attenuated only as $1/n$. Therefore,
@@ -952,38 +958,35 @@ $\mathbf{x}$ and $\mathbf{J}$ are extended with the harmonics 53 to 97 (odd
 and non-triplen), with zero reference and fixed weight
 $\lambda_r(g_{c,n}/I_{nom})^2$ in $\mathbf{Q}$, where $g_{c,n}$ is the
 converter-side gain of the filter. This ripple term carries no limit and
-does not compete with the TDD or IEEE~519 terms.
+does not compete with the TDD or IEEE~519 terms.}
 
 \subsection{Loss Terms}
 \label{subsec:rt_loss}
 
 The loss models of Section~\ref{sec:perdidas} are reused, evaluated at the
-same current $I_{cond}$, with one change that makes them suitable for a GN
-step: the absolute values are removed from the conduction term.
+same current $I_{cond}$, and written as squared norms, which suit a GN step and remove the absolute values from the conduction term.
 \old{The loss models of Section~\ref{sec:perdidas} are reused, evaluated at
 the rated current $I_{nom}$, with two changes that make them suitable for a
 GN step: the absolute values are removed from the conduction term, and the
 switched current is taken in magnitude in the switching term.}
 
-\textit{Conduction:} the integral over each pulse is taken with its sign,
+\textit{Conduction:} the closed form \eqref{eq:t_i} is taken with its sign,
 %
 \begin{equation}
-  t_i(\gv) = G(\gamma_{i+d}-\pi-\varphi) - G(\gamma_i-\varphi),
-  \qquad i = 1,\dots,d,
+  t_i(\gv) = \frac{\Delta_i}{2}-\frac{\sin 2(\gamma_{i+d}-\varphi)-\sin 2(\gamma_i-\varphi)}{4}.
   \label{eq:rt_T}
 \end{equation}
 %
-with $G$ as in \eqref{eq:t_i}, so that \eqref{eq:pcond_final} reads
+Since \eqref{eq:pcond_final} decreases as the $|t_i|$ grow, the online stage
+uses the conduction term
 %
 \begin{equation}
-  P_{cond}(\gv) = r_{ds,on}\,I_{cond}^2
-  \Big(1 - \frac{1}{\pi}\sum_{i=1}^{d} |t_i(\gv)|\Big).
+  \tilde{P}_{cond}(\gv) = c\sum_{i=1}^{d} t_i^2(\gv) = c\,\|\mathbf{t}(\gv)\|^2,
+  \qquad c = r_{ds,on}I_{cond}^2,
   \label{eq:rt_pcond}
 \end{equation}
 %
-Reducing the conduction losses thus amounts to enlarging the $|t_i|$,
-which the squared residual of Section~\ref{subsec:rt_fo} achieves without
-the absolute value. With
+which grows with the pulse widths and needs no absolute value. With
 $\partial t_i/\partial\gamma_i = -\sin^2(\gamma_i-\varphi)$ and
 $\partial t_i/\partial\gamma_{i+d} = \sin^2(\gamma_{i+d}-\varphi)$, the
 vector $\mathbf{t} = [t_1,\dots,t_d]^T$ is linearized as
@@ -1007,10 +1010,10 @@ with
   \label{eq:rt_S}
 \end{equation}
 %
-so that \eqref{eq:p_sw} reads
+and the online stage uses the switching term
 %
 \begin{equation}
-  P_{sw}(\gv) = P_{sw,0} + 2f_1 I_{cond}\sum_{i=1}^{d} e_i(\gv),
+  \tilde{E}_{sw}(\gv) = \sum_{i=1}^{d} e_i^2(\gv) = \|\mathbf{e}(\gv)\|^2.
   \label{eq:rt_psw}
 \end{equation}
 %
@@ -1027,6 +1030,69 @@ with
 \end{align}
 %
 where $\sigma_i = \mathrm{sgn}\big(\sin(\gamma_i-\varphi)\big)$.
+% ANTES (V5, ronda 1):
+% \textit{Conduction:} the integral over each pulse is taken with its sign,
+% %
+% \begin{equation}
+%   t_i(\gv) = G(\gamma_{i+d}-\pi-\varphi) - G(\gamma_i-\varphi),
+%   \qquad i = 1,\dots,d,
+%   \label{eq:rt_T}
+% \end{equation}
+% %
+% with $G$ as in \eqref{eq:t_i}, so that \eqref{eq:pcond_final} reads
+% %
+% \begin{equation}
+%   P_{cond}(\gv) = r_{ds,on}\,I_{cond}^2
+%   \Big(1 - \frac{1}{\pi}\sum_{i=1}^{d} |t_i(\gv)|\Big).
+%   \label{eq:rt_pcond}
+% \end{equation}
+% %
+% Reducing the conduction losses thus amounts to enlarging the $|t_i|$,
+% which the squared residual of Section~\ref{subsec:rt_fo} achieves without
+% the absolute value. With
+% $\partial t_i/\partial\gamma_i = -\sin^2(\gamma_i-\varphi)$ and
+% $\partial t_i/\partial\gamma_{i+d} = \sin^2(\gamma_{i+d}-\varphi)$, the
+% vector $\mathbf{t} = [t_1,\dots,t_d]^T$ is linearized as
+% $\mathbf{t}(\gv+\Delta\gv) \approx \mathbf{t}^0 - \mathbf{B}_t\Delta\gv$,
+% with
+% %
+% \begin{align}
+%   \mathbf{B}_t &= \big[\,\mathrm{diag}(\mathbf{p}),\
+%                   -\mathrm{diag}(\mathbf{p}')\,\big], \nonumber\\
+%   p_i &= \sin^2(\gamma_i-\varphi), \quad
+%   p'_i = \sin^2(\gamma_{i+d}-\varphi).
+%   \label{eq:rt_BP}
+% \end{align}
+% 
+% \textit{Switching:} the energy per ampere of the $i$-th pulse in
+% \eqref{eq:p_sw} is
+% %
+% \begin{equation}
+%   e_i(\gv) = E_{on}\big|\sin(\gamma_i-\varphi)\big|
+%            + E_{off}\big|\sin(\gamma_{i+d}-\varphi)\big|,
+%   \label{eq:rt_S}
+% \end{equation}
+% %
+% so that \eqref{eq:p_sw} reads
+% %
+% \begin{equation}
+%   P_{sw}(\gv) = P_{sw,0} + 2f_1 I_{cond}\sum_{i=1}^{d} e_i(\gv),
+%   \label{eq:rt_psw}
+% \end{equation}
+% %
+% The vector $\mathbf{e} = [e_1,\dots,e_d]^T$ is linearized as
+% $\mathbf{e}(\gv+\Delta\gv) \approx \mathbf{e}^0 - \mathbf{B}_e\Delta\gv$,
+% with
+% %
+% \begin{align}
+%   \mathbf{B}_e &= \big[\,\mathrm{diag}(\mathbf{s}),\
+%                   \mathrm{diag}(\mathbf{s}')\,\big], \nonumber\\
+%   s_i  &= -E_{on}\cos(\gamma_i-\varphi)\,\sigma_i, \nonumber\\
+%   s'_i &= -E_{off}\cos(\gamma_{i+d}-\varphi)\,\sigma_{i+d},
+%   \label{eq:rt_BS}
+% \end{align}
+% %
+% where $\sigma_i = \mathrm{sgn}\big(\sin(\gamma_i-\varphi)\big)$.
 
 \subsection{Local Quadratic Problem}
 \label{subsec:rt_fo}
@@ -1036,16 +1102,27 @@ problem a linear least-squares one and removes the non-differentiable
 absolute values. The increment is obtained from
 %
 \begin{multline}
-  \min_{\Delta\gv}\ \
-  \frac{1}{2}\big\|\mathbf{x}_e - \mathbf{J}\Delta\gv\big\|_{\mathbf{Q}}^2
-  - \frac{\lambda_{\ell}\,c}{2}\big\|\mathbf{t}^0 - \mathbf{B}_t\Delta\gv\big\|^2
+    \min_{\Delta\gv}\ \
+  \big\|\mathbf{x}_e - \mathbf{J}\Delta\gv\big\|_{\mathbf{Q}}^2
+  - \lambda_{\ell}\,c\,\big\|\mathbf{t}^0 - \mathbf{B}_t\Delta\gv\big\|^2
   \\
-  + \frac{\lambda_{\ell}}{2}\big\|\mathbf{e}^0 - \mathbf{B}_e\Delta\gv\big\|^2
-  + \frac{\lambda_u}{2}\big\|\Delta\gv\big\|^2,
+  + \lambda_{\ell}\big\|\mathbf{e}^0 - \mathbf{B}_e\Delta\gv\big\|^2
+  + \lambda_u\big\|\Delta\gv\big\|^2,
   \label{eq:rt_fo}
 \end{multline}
 %
-where $c = r_{ds,on}I_{cond}^2$, $\lambda_{\ell}$ weights the losses
+where $\lambda_{\ell}$ weights the losses
+% ANTES (V6, ronda 1):
+% \min_{\Delta\gv}\ \
+%   \frac{1}{2}\big\|\mathbf{x}_e - \mathbf{J}\Delta\gv\big\|_{\mathbf{Q}}^2
+%   - \frac{\lambda_{\ell}\,c}{2}\big\|\mathbf{t}^0 - \mathbf{B}_t\Delta\gv\big\|^2
+%   \\
+%   + \frac{\lambda_{\ell}}{2}\big\|\mathbf{e}^0 - \mathbf{B}_e\Delta\gv\big\|^2
+%   + \frac{\lambda_u}{2}\big\|\Delta\gv\big\|^2,
+%   \label{eq:rt_fo}
+% \end{multline}
+% %
+% where $c = r_{ds,on}I_{cond}^2$, $\lambda_{\ell}$ weights the losses
 against the TDD, and $\lambda_u$ is a proximal term that limits the step so
 that \eqref{eq:rt_lin} remains valid. The conduction term carries a
 negative sign because the losses decrease as $\mathbf{t}$ grows. Setting
@@ -1063,29 +1140,29 @@ $\mathbf{W}\Delta\gv = \mathbf{r}$, with
   \label{eq:rt_W}
 \end{align}
 
-The negative conduction term could make $\mathbf{W}$ indefinite. However,
+
+\old{[V7] The negative conduction term could make $\mathbf{W}$ indefinite. However,
 $\mathbf{B}_t^T\mathbf{B}_t$ consists of $2\times2$ blocks with eigenvalues
 $0$ and $p_i^2+p_i'^2\leq 2$, while the remaining terms are positive
 semidefinite. Hence $\mathbf{W}\succeq(\lambda_u-2\lambda_{\ell}c)\,\mathbf{I}$,
 and $\lambda_u > 2\lambda_{\ell}c$ guarantees a unique minimizer of
 \eqref{eq:rt_fo}; with the values of Table~\ref{tab:rt_param},
-$c = 4.4$~W and the margin is $0.91$.
+$c = 4.4$~W and the margin is $0.91$.}
 
 The quadratic residuals of \eqref{eq:rt_fo} do not preserve the relative
 weight of the two loss mechanisms. The gradient of a squared residual is
 proportional to the residual itself: the conduction term enters the step
-with $c\,t_i^0$ instead of the factor $c/\pi$ of \eqref{eq:rt_pcond}, and the
+with $c\,t_i^0$ instead of the factor $c/\pi$ of \eqref{eq:pcond_final}, and the
 switching term with $e_i^0$, of the order of $E_{on}$, instead of the factor
-$2f_1I_{cond}$ of \eqref{eq:rt_psw}. Although switching accounts for a
+$2f_1I_{cond}$ of \eqref{eq:p_sw}. Although switching accounts for a
 significant share of the losses, the switching term is thus weighted
 several orders of magnitude below its actual share, so the online stage
 minimizes mainly the conduction losses, whereas the switching losses, with
 a number of events fixed by $d$, remain close to those of the table. Since
-the table already minimizes \eqref{eq:rt_pcond} and \eqref{eq:rt_psw} at
+the table already minimizes \eqref{eq:pcond_final} and \eqref{eq:p_sw} at
 its nodes, the losses change little around them, and $\lambda_\ell$ mainly
 sets the trade-off between distortion and losses. The value
-$\lambda_\ell=0.01$ keeps the TDD at about one third of the limit, which
-leaves margin for grid background distortion.
+$\lambda_\ell=0.01$ keeps the TDD at about one third of the limit, which leaves margin for grid background distortion, while the losses estimated by the model stay within 0.4\pct{} of those of the table pattern.
 \old{Although switching accounts for a significant share of the losses
 (Fig.~\ref{fig:perdidas}), the switching term is thus weighted six to seven
 orders of magnitude below its actual share, and the loss terms act as a
@@ -1152,26 +1229,29 @@ within $[\theta_{\min},\theta_{\max}]$. Each weight is a discrete
 integrator in logarithmic scale: it grows while its harmonic exceeds the
 limit and decays while there is slack. In steady state, a weight either
 holds its harmonic at the limit (active constraint) or rests at
-$\theta_{\min}$ (inactive constraint), which reproduces the KKT conditions
+$\theta_{\min}$ (inactive constraint), as a Lagrange multiplier of an active or inactive constraint would. Since the weights are updated with the exact spectrum, the linearization error does not affect compliance.
+\old{[V9] which reproduces the KKT conditions
 of the constrained problem, with the weight acting as the Lagrange
 multiplier. Since the loop is closed with the exact spectrum, the
-linearization error does not affect compliance.
+linearization error does not affect compliance.}
 
-\textit{Fundamental:} being an equality, it is imposed exactly in the GN
+\textit{Fundamental:} being an equality, it is imposed in the GN step as the linear constraint $\mathbf{J}_1\Delta\gv = \mathbf{x}_1^\star-\mathbf{x}_1$, where $\mathbf{J}_1$ gathers the two rows of $\mathbf{J}$ for $n=1$, which only adds two rows to the solution of \eqref{eq:rt_W}. In addition, at every sample a minimum-norm Newton correction on the exact fundamental keeps the delivered voltage equal to the reference.
+\old{[V10] \textit{Fundamental:} being an equality, it is imposed exactly in the GN
 step, $\mathbf{J}_1\Delta\gv = \mathbf{x}_1^\star-\mathbf{x}_1$, where
 $\mathbf{J}_1$ gathers the two rows of $\mathbf{J}$ for $n=1$; this only
 adds a $2\times2$ Schur complement to the solution of \eqref{eq:rt_W}. In
 addition, a few Newton corrections on the exact fundamental are applied
-at every sample, so the pattern always delivers the requested voltage.
+at every sample, so the pattern always delivers the requested voltage.}
 
-\textit{Angles:} the ordering of the angles, the crossing at $\pi$ and the
+\textit{Angles:} each angle is bounded to a box around its LUT seed, and a trust region bounds the norm of $\Delta\gv$ so that \eqref{eq:rt_lin} remains accurate. After each step, the ordering of the angles, the crossing at $\pi$ and the level constraints \eqref{eq:niveles} are enforced by alternating Euclidean projections, with a minimum separation $\epsilon_{sep}=0.2^\circ$ between consecutive switching instants that prevents zero-width pulses, so the pulses never collapse or overlap.
+\old{[V11] \textit{Angles:} the ordering of the angles, the crossing at $\pi$ and the
 level constraints \eqref{eq:niveles} define a polyhedron, to which a box
 around the LUT seed is added. These constraints enter the OF as a
 logarithmic barrier with weight $\mu_B$, whose gradient is added to
 $\mathbf{r}$ and its Hessian to $\mathbf{W}$. The step is then shortened so
 that it consumes at most a fraction $\tau_B$ of the slack of each
 constraint, so the pulses never collapse or overlap. A trust region
-bounds the norm of $\Delta\gv$ to keep \eqref{eq:rt_lin} accurate.
+bounds the norm of $\Delta\gv$ to keep \eqref{eq:rt_lin} accurate.}
 
 \textit{Re-seeding:} problem \eqref{eq:opp_propuesto} is non-convex, and
 the iteration may settle in a local minimum. The pattern is re-seeded from
@@ -1198,9 +1278,7 @@ affect the current control loop.
 
 This section first describes the experimental setup and then presents the
 optimized patterns, their harmonic compliance, the losses and an example of
-harmonic compensation. In what follows, OPP denotes the off-line pattern
-of the table and RT-OPP the pattern refined online by the real-time
-optimizer of Section~\ref{sec:rt}. The modeled
+harmonic compensation.  The modeled
 losses are computed with the analytical models of
 Section~\ref{sec:perdidas} and the parameters of Table~\ref{tab:parametros},
 and the measured losses are obtained on the prototype at eight operating
@@ -1208,6 +1286,9 @@ points.
 \old{El parrafo anterior describia el metodo (Julia, multi-start, LUT de
 conferencia, PLECS, OPAL-RT); paso a la Seccion~\ref{sec:implementacion} y a
 la Seccion~\ref{sec:rt}, y la frase de PLECS se quito.}
+\old{[VI1] In what follows, OPP denotes the off-line pattern
+of the table and RT-OPP the pattern refined online by the real-time
+optimizer of Section~\ref{sec:rt}.}
 
 
 
@@ -1221,8 +1302,9 @@ emulator through the LCL filter of Table~\ref{tab:parametros}. The
 modulation and the real-time optimizer run on the OPAL-RT OP4510. The
 losses are obtained as the difference between the DC input power and the AC
 output power at the converter terminals, before the LCL filter, both
-measured with the power analyzer, so they exclude the filter losses. Each phase leg is built with one
+measured with the power analyzer (Hioki PW6001), so they exclude the filter losses. Each phase leg is built with one
 CHB011M12GM4T T-Type module.
+\old{[VI2] measured with the power analyzer, so they exclude the filter losses.}
 
 
 \begin{table}[!t]
@@ -1319,15 +1401,7 @@ $M=0.91$ (la LUT dice 0.83--0.9).}
 \end{figure*}
 \subsection{Harmonic Compliance}
 
-Fig.~\ref{fig:fft_comparacion}(a) shows the simulated current TDD over
-the power sweep. All three strategies remain well below the 5\pct{} limit: the RT-OPP
-between 1.1 and 2.0\pct{}, PWM at about 1.2\pct{} and SV-GDPWM between 0.6
-and 0.9\pct{}. For the carriers, compliance is decided by the individual
-limits, and the carrier frequency needed to satisfy them collapses the
-aggregate distortion far below what is permitted. The off-line patterns, in
-contrast, sit at the 5\pct{} limit, and the real-time stage lowers the TDD
-at almost no cost in losses, as discussed below, which leaves a margin for
-grid background distortion. The spectra at the nominal point
+Fig.~\ref{fig:fft_comparacion}(a) shows the simulated current TDD over the power sweep. All three strategies remain well below the 5\pct{} limit: the RT-OPP between 1.1 and 2.0\pct{}, PWM at about 1.2\pct{} and SV-GDPWM between 0.6 and 0.9\pct{}. The carriers are bound by the individual limits, which push their TDD far below the limit, whereas the RT-OPP settles at about one third of it, which leaves margin for grid background distortion. The spectra at the nominal point
 (Fig.~\ref{fig:fft_comparacion}(b)) confirm that every component of the
 RT-OPP remains within its bound up to $n = 50$, several of them close to
 90\pct{} of the limit, set by the margin $\rho$ of
@@ -1340,8 +1414,25 @@ That unused margin is what the proposed formulation converts into the loss
 reduction reported below.}
 \old{\dots\ while PWM and DPWM1 leave most of it unused, at 0.25\pct{}
 and 1.15\pct{}: \dots}
+\old{[VI3] Fig.~\ref{fig:fft_comparacion}(a) shows the simulated current TDD over
+the power sweep. All three strategies remain well below the 5\pct{} limit: the RT-OPP
+between 1.1 and 2.0\pct{}, PWM at about 1.2\pct{} and SV-GDPWM between 0.6
+and 0.9\pct{}. For the carriers, compliance is decided by the individual
+limits, and the carrier frequency needed to satisfy them collapses the
+aggregate distortion far below what is permitted. The off-line patterns, in
+contrast, sit at the 5\pct{} limit, and the real-time stage lowers the TDD
+at almost no cost in losses, as discussed below, which leaves a margin for
+grid background distortion.}
 
-Unlike the off-line problem, where the TDD and the individual limits are
+
+\old{\dots\ below the limit for the chosen $\lambda_\ell$: at $M=0.87$ and
+$\varphi=-15^\circ$, the TDD over the controlled harmonics converges to
+1.7\pct{} \dots\ by a factor of 5.7 for a fifth harmonic of 4\pct{} and a
+seventh of 3\pct{}, and the optimizer restores compliance within 13~ms
+(Fig.~[X]).}
+\old{In real time, the optimizer minimizes the distortion with the losses as
+a secondary term, so it settles below the limit: \dots}
+\old{[VI4] Unlike the off-line problem, where the TDD and the individual limits are
 hard constraints, the real-time stage includes them in the OF, and the
 adaptive weights of Section~\ref{subsec:rt_con} grow only when a limit is
 exceeded. The pattern therefore settles where the distortion and loss terms
@@ -1350,21 +1441,20 @@ balance, at about one third of the limit for the chosen $\lambda_\ell$
 model stay within 0.4\pct{} of those of the table pattern. When the grid
 voltage carries background harmonics, the table pattern alone violates the
 individual limits, and the optimizer restores compliance within about one
-fundamental period, as measured in Section~\ref{subsec:compensacion}.
-\old{\dots\ below the limit for the chosen $\lambda_\ell$: at $M=0.87$ and
-$\varphi=-15^\circ$, the TDD over the controlled harmonics converges to
-1.7\pct{} \dots\ by a factor of 5.7 for a fifth harmonic of 4\pct{} and a
-seventh of 3\pct{}, and the optimizer restores compliance within 13~ms
-(Fig.~[X]).}
-\old{In real time, the optimizer minimizes the distortion with the losses as
-a secondary term, so it settles below the limit: \dots}
+fundamental period, as measured in Section~\ref{subsec:compensacion}.}
 
 \subsection{Loss Comparison}
 
 Two carrier-based strategies are used as benchmarks: phase-disposition
-pulse-width modulation (PWM) at 2850~Hz and the space-vector generalized discontinuous PWM
+pulse-width modulation (PWM) at 2850~Hz and a space-vector generalized
+discontinuous PWM (SV-GDPWM) at 4050~Hz. SV-GDPWM adapts the discontinuous PWM
+of \cite{park_dpwm}, which adds a sixth-harmonic offset to the carrier
+references so that each phase is softly clamped to P or N, and generalizes
+it so that the clamping interval is centered on the peak of the phase
+current.
+\old{[VI5] pulse-width modulation (PWM) at 2850~Hz and the space-vector generalized discontinuous PWM
 (SV-GDPWM) \cite{hava_gdpwm} at 4050~Hz, which clamps each phase to P or N
-around the peak of its current. In both cases $m_f$ was restricted to odd
+around the peak of its current.} In both cases $m_f$ was restricted to odd
 multiples of three, so that neither even nor triplen harmonics are
 generated, and set to the lowest such value meeting IEEE~519, $m_f = 57$
 and $m_f = 81$, respectively. The binding requirement for the carriers is
@@ -1387,7 +1477,7 @@ exhibits the lowest total losses at every operating point
 PWM and 10.3~W for SV-GDPWM. The gain comes mainly from switching: the
 switching losses of the RT-OPP remain around 3~W over the whole range
 (Fig.~\ref{fig:perdidas}(e)), whereas those of the carriers grow with the
-current and exceed 10~W at full current (Fig.~\ref{fig:perdidas}(f),(g)).
+current  (Fig.~\ref{fig:perdidas}(f),(g)).
 In conduction the three strategies are closer
 (Fig.~\ref{fig:perdidas}(a)--(c)). The RT-OPP is the lowest over most of the
 range, except in four narrow bands of current angle where SV-GDPWM, clamped
@@ -1430,16 +1520,7 @@ the RT-OPP and 7.0~W for SV-GDPWM, and its difference between strategies
 explains the gaps between model and measurement. The main one is the
 current ripple. The model assumes a sinusoidal current, whereas the OPP,
 with a lower equivalent carrier frequency than PWM, carries a larger
-ripple. In simulation,
-the RMS ripple of the converter current at the nominal point is 5.66~A for
-the OPP and 3.00~A for PWM, 1.9 times larger, and this ratio remains between
-1.6 and 2.3 over the operating range. On the prototype, the measured
-ripple above 2~kHz is 4.75~A for the RT-OPP and 3.17~A for PWM. The simulated grid current also
-reflects it: in Fig.~\ref{fig:fft_comparacion}(b), the components of the
-RT-OPP above $n = 50$ exceed those of PWM. The ripple raises the RMS current and the current at the
-switching instants, and with them both loss terms. The off-line problem
-does not constrain it; only the real-time optimizer includes harmonics up
-to the 97th, so that it does not grow over time. As a result, the offset of
+ripple. In simulation, the RMS ripple of the converter current at the nominal point is 5.66~A for the OPP and 3.00~A for PWM, 1.9 times larger, with a ratio between 1.6 and 2.3 over the operating range, and the simulated grid spectrum of Fig.~\ref{fig:fft_comparacion}(b) shows the same trend above $n = 50$. This ripple raises the RMS current and the current at the switching instants, and with them both loss terms. As a result, the offset of
 the RT-OPP exceeds that of PWM by 1.9~W on average, which reduces the mean
 difference from the 3.3~W of the model to the 1.4~W measured. In addition,
 an offset common to both strategies keeps their absolute difference but
@@ -1468,36 +1549,24 @@ constant, between 4.3 and 6.5~W. [\dots] Accordingly, the offset of the OPP
 exceeds that of PD-PWM by 1.9~W on average, which reduces the mean measured
 difference from 3.3 to 1.4~W. Including the current ripple in the loss model
 is left for future work.}
+\old{[VI8] In simulation,
+the RMS ripple of the converter current at the nominal point is 5.66~A for
+the OPP and 3.00~A for PWM, 1.9 times larger, and this ratio remains between
+1.6 and 2.3 over the operating range. On the prototype, the measured
+ripple above 2~kHz is 4.75~A for the RT-OPP and 3.17~A for PWM. The simulated grid current also
+reflects it: in Fig.~\ref{fig:fft_comparacion}(b), the components of the
+RT-OPP above $n = 50$ exceed those of PWM. The ripple raises the RMS current and the current at the
+switching instants, and with them both loss terms. The off-line problem
+does not constrain it; only the real-time optimizer includes harmonics up
+to the 97th, so that it does not grow over time.}
 
 Even so, the improvement is consistent: at the same harmonic compliance,
 the RT-OPP reduces the losses at every measured point, by
 up to 18.8\pct{} with respect to PWM and up to 47.9\pct{} with respect to
-SV-GDPWM. Table~\ref{tab:comparacion} summarizes the nominal point.
+SV-GDPWM. 
+\old{[VI9] Table~\ref{tab:comparacion} summarizes the nominal point.}
 
-\begin{table}[!t]
-    \centering
-    \caption{Total losses at the nominal operating point ($I_d = 20$~A,
-    $I_q = 0$, $P_{out} = 9.8$~kW) and reduction achieved by the RT-OPP.}
-    \bgroup
-    \def\arraystretch{1.0}
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
-        \toprule
-        \rowcolor{Gray}
-        & \multicolumn{2}{c}{$P_{tot}$ [W]} & \multicolumn{2}{c}{Reduction [\pct{}]} \\
-        \rowcolor{Gray}
-        Strategy & Model & Meas. & Model & Meas. \\
-        \midrule
-        RT-OPP, $d=19$     & 12.7 & 15.6 & --   & --   \\
-        PWM, 2850~Hz    & 17.4 & 17.7 & 26.8 & 11.9 \\
-        SV-GDPWM, 4050~Hz  & 17.6 & 24.8 & 27.7 & 37.4 \\
-        \bottomrule
-    \end{tabular*}
-    \egroup
-    \label{tab:comparacion}
-\end{table}
-\old{Tabla, columna Meas.: RT-OPP 19.6~W; PWM 21.7~W y 9.7\pct{};
-SV-GDPWM 28.8~W y 32.2\pct{}.}
+% Tabla tab:comparacion (punto nominal) borrada en la ronda 1 (VI9): ver historial.
 %\begin{figure}[!t]
 %    \centering
 %    \includegraphics[width=\linewidth]{figuras/perdidas_barras_LCL/perdidas_barras_LCL.png}
@@ -1522,8 +1591,7 @@ current becomes nearly sinusoidal, the TDD falls to 3.9\pct{} and every
 component up to $n = 50$ is within its IEEE~519 limit; the components above
 $n = 50$, outside the scope of the standard, are not affected. In a separate
 test at 5~kW with a fifth harmonic of 8\pct{} in the grid voltage, the
-compensation reduced the fifth-harmonic current from 3.90 to 1.43~A and the
-measured losses from 13.23 to 12.40~W, a reduction of 6.3\pct{}.
+compensation reduced the fifth-harmonic current from 3.90 to 1.43~A and, as an additional benefit, the measured losses by 6.3\pct{}, from 13.23 to 12.40~W.
 \old{In a separate test at 5~kW with a fifth harmonic of 8\pct{} in the grid
 voltage, enabling the compensation reduced the measured losses by
 5\pct{}.}
@@ -1539,6 +1607,8 @@ voltage, enabling the compensation reduced the measured losses by
 %   y 3 % de 7mo, semilla perturbada +-0.05 rad; limites en <= 20 ms;
 %   perdidas dentro de 1 %; TDD inicial > 200 % con semilla perturbada).
 %   El autor la quito hasta tener los datos.
+\old{[VI10] compensation reduced the fifth-harmonic current from 3.90 to 1.43~A and the
+measured losses from 13.23 to 12.40~W, a reduction of 6.3\pct{}.}
 
 % ============================ S8 ========================================
 \section{Conclusions}
@@ -1563,12 +1633,10 @@ restores compliance with the individual IEEE~519 limits within one
 fundamental period under grid background distortion, while it keeps minimizing the losses: at 5~kW, compensating a
 fifth harmonic of 8\pct{} in the grid voltage reduces the measured losses
 by 6.3\pct{}.
-With $d = 19$ pulses per half-cycle, that is 950~Hz per device, the resulting
-pattern exhibits the lowest total losses over the whole operating range while
+The resulting pattern exhibits the lowest total losses over the whole operating range while
 meeting IEEE~519, with mean reductions of 36\pct{} with respect to SV-GDPWM at
 4050~Hz and 34\pct{} with respect to PWM at 2850~Hz according to the loss
-model. The gain comes mainly from switching, and the OPP also conducts less
-over most of the range. Measurements on a 10~kW grid-connected T-Type
+model. The gain comes mainly from switching, and the conduction losses of the OPP are also lower over most of the range. Measurements on a 10~kW grid-connected T-Type
 prototype confirm the reduction with respect to SV-GDPWM, 42\pct{} on average,
 whereas with respect to PWM it is smaller, 11\pct{} on average and up to
 19\pct{}, mainly because the OPP, switching at a lower frequency, carries a
@@ -1757,10 +1825,11 @@ R. E. Kalman, ``A new approach to linear filtering and prediction
 problems,'' \emph{Trans. ASME J. Basic Eng.}, vol. 82, no. 1, pp. 35--45,
 Mar. 1960.
 
-\bibitem{hava_gdpwm}
-A. M. Hava, R. J. Kerkman, and T. A. Lipo, ``A high-performance generalized
-discontinuous PWM algorithm,'' \emph{IEEE Trans. Ind. Appl.}, vol. 34, no. 5,
-pp. 1059--1071, Sep. 1998.
+\bibitem{park_dpwm}
+J.-H. Park and K.-B. Lee, ``Performance improvement for reduction of
+resonance in a grid-connected inverter system using an improved DPWM
+method,'' \emph{Energies}, vol. 11, no. 1, p. 113, Jan. 2018,
+doi: 10.3390/en11010113.
 
 \end{thebibliography}
 
