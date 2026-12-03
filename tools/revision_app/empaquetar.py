@@ -35,7 +35,8 @@ def main(ronda_json, salida):
             for f in fs:
                 p = os.path.join(d, f)
                 z.write(p, raiz + os.path.relpath(p, AQUI))
-        for f in sorted(os.listdir(os.path.join(base, 'img'))):
+        img = os.path.join(base, 'img')
+        for f in sorted(os.listdir(img)) if os.path.isdir(img) else []:
             z.write(os.path.join(base, 'img', f), raiz + 'img/' + f)
         z.writestr(raiz + 'datos.js', 'window.RONDA = ' + json.dumps(datos, ensure_ascii=False) + ';\n')
         z.writestr(raiz + 'LEEME.txt', LEEME.format(r=datos['ronda']))

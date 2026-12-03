@@ -716,3 +716,23 @@ responde. (Agregada a CLAUDE.md.)
   foto ocupan ese espacio. Figuras en las mismas paginas, sin overfull.
 - El IEEEtran.cls de la plantilla (V1.8b, 2023) solo cambia el tamano del
   titulo (18 pt); en el repo se dejo el cls actual.
+
+### Fig. 10 a una columna y ronda 3 (recortes)
+
+- Pedido del autor: la Fig. 10 (compensacion) pasa a una columna
+  (`figure`, `\columnwidth`) en `MAIN_FINAL.tex` y `main_final_tem.tex`.
+  El paper baja de 13 a 12 paginas. La letra de la figura queda chica
+  (~3.5 pt): conviene re-exportarla pensada para 8.8 cm de ancho.
+- Ronda 3 (`docs/revision/ronda3.json`, generador `ronda3_generar.py`): 21
+  recortes para llegar a 11-12 paginas, mas un resumen R0. Medido aplicando
+  combinaciones con `aplicar.py` y compilando:
+  - todos los chicos (sin R2 ni R5): 12 paginas, ~65 lineas de columna menos;
+  - + R5 (sacar Algoritmo 1): 11 paginas justas (~13 lineas de holgura);
+  - + R2 (sacar Fig. 7): 11 paginas (~48 de holgura); todo: ~68.
+  Recomendado: los chicos + R5; R2 solo si hace falta margen.
+- Orden de aplicacion: R2 va antes que R3 (ancho de la Fig. 7) y R4 (su
+  extra toca el parrafo que R2 reescribe); si R2 se aplica, R3 y el extra
+  de R4 no se encuentran (esperado). Si se aplica R5, el tercer extra de R14
+  tampoco.
+- La app acepta `titulo_marca`/`titulo_entendi` por ronda (rotulos del bloque
+  del comentario).

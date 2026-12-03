@@ -29,3 +29,7 @@ Flujo pedido por el autor (2026-12-03) para revisar sus comentarios en rondas:
   `{titulo, texto}`; `extras`: otros cambios que van con el item
   `{donde, original, propuesta}`; `ver_antes`/`ver_despues`: ecuacion en
   KaTeX para mostrarla renderizada; `nota`: explicacion; `imgs`: recortes.
+
+Campos opcionales de la ronda (no del item): `titulo_marca` y
+`titulo_entendi` cambian los rotulos "Tu comentario en el PDF" y "Como lo
+entendi" cuando la ronda no viene de anotaciones del autor (ronda 3: recortes).

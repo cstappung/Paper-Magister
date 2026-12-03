@@ -1486,16 +1486,16 @@ to P or N around the current peak, conducts through a single device for
 longer (Table~\ref{tab:estados_cond}, Fig.~\ref{fig:perdidas}(d)). PWM is
 never the lowest-loss strategy.
 
-\begin{figure*}[t]
+\begin{figure}[t]
     \centering
-    \includegraphics[width=\textwidth]{figuras/ondas_compensacion/ondas_compensacion.png}
+    \includegraphics[width=\columnwidth]{figuras/ondas_compensacion/ondas_compensacion.png}
     \caption{Measured harmonic compensation with the RT-OPP at 5~kW, with
     fifth and seventh harmonics of 8\pct{} and eleventh and thirteenth of
     4\pct{} in the grid voltage. Top: grid voltage, grid current and
     converter voltage, with the compensation enabled at $t = 0.3$~s.
     Bottom: grid current spectrum without and with compensation.}
     \label{fig:compensacion}
-\end{figure*}
+\end{figure}
 Figs.~\ref{fig:comp_gdpwm} and~\ref{fig:comp_pwm} compare the model with measurements on the 10~kW prototype at eight operating points. The RT-OPP yields the lowest measured losses at every point. Against SV-GDPWM, it reduces the measured losses by 41.9\pct{} on average and by up to 47.9\pct{}, beyond the 36.0\pct{} predicted by the model at seven of the eight points. Against PWM, it saves 11.4\pct{} on average and up to 18.8\pct{} at $I_d = 15$~A. The gap with the model comes from a loss offset between measurement and model, discussed next.
 \old{Against SV-GDPWM, the measured reduction, 33.4\pct{} on average and
 between 29.3 and 37.7\pct{}, agrees with the 36.0\pct{} predicted by the

@@ -197,8 +197,8 @@
       '</span><span class="chip estado ' + colorEstado(r.estado) + '">' + (r.estado ? ESTADOS[r.estado].txt : 'Sin responder') + '</span></div>');
 
     // Comentario del autor
-    h.push('<section class="bloque"><h2>Tu comentario en el PDF</h2><div class="marca"><div><div class="cita">' + esc(it.marca) +
-      '</div><div class="entendi"><b>Como lo entendi:</b> ' + esc(it.entendi) + '</div></div><div class="recortes">' +
+    h.push('<section class="bloque"><h2>' + esc(R.titulo_marca || 'Tu comentario en el PDF') + '</h2><div class="marca"><div><div class="cita">' + esc(it.marca) +
+      '</div><div class="entendi"><b>' + esc(R.titulo_entendi || 'Como lo entendi:') + '</b> ' + esc(it.entendi) + '</div></div><div class="recortes">' +
       (it.imgs || []).map(function (s) { return '<img src="' + s + '" alt="Recorte de tu anotacion">'; }).join('') + '</div></div></section>');
 
     // Antes / despues
