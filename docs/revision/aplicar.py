@@ -28,7 +28,7 @@ def texto_elegido(it, r):
 
 def es_codigo(t):
     # entornos, o matematica suelta (sin $) que no se puede mostrar en texto
-    if re.search(r'\\begin\{|\\label\{|\\end\{|&', t):
+    if re.search(r'\\begin\{|\\label\{|\\end\{|\\caption\{|&', t):
         return True
     return '$' not in t and bool(re.search(r'\\(sqrt|sum|frac|big|left|mathbf|int)', t))
 

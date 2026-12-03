@@ -357,14 +357,16 @@ the levels $+1$ and $-1$.}
 \subsection{LCL Filter}
 \label{sec:filtro}
 
-The LCL filter acts as the interface between the converter and the grid. Its
-resonance frequency is
-\begin{equation}
-    f_{res} = \frac{1}{2\pi}\sqrt{\frac{L_1+L_2}{L_1L_2C}}.
-    \label{eq:fres}
-\end{equation}
-
-The resonance was placed at $f_{res}=1050$~Hz (21st harmonic):
+The resonance frequency of the LCL filter, $f_{res} = \frac{1}{2\pi}\sqrt{(L_1+L_2)/(L_1L_2C)}$, was placed at 1050~Hz (21st harmonic):
+% ANTES (R10, ronda 3):
+% The LCL filter acts as the interface between the converter and the grid. Its
+% resonance frequency is
+% \begin{equation}
+%     f_{res} = \frac{1}{2\pi}\sqrt{\frac{L_1+L_2}{L_1L_2C}}.
+%     \label{eq:fres}
+% \end{equation}
+% 
+% The resonance was placed at $f_{res}=1050$~Hz (21st harmonic):
 being a multiple of three, it is absent from the line currents, and its even
 neighbors are cancelled by half-wave symmetry.  The capacitor
 was chosen as small as possible to minimize the injected reactive power,
@@ -531,22 +533,25 @@ $P_{sw,0}=2f_1d\,(E_{on,0}+E_{off,0})$ is the part independent of $\gv$.}
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figuras/esquema_control_OPP_v4/esquema_control_OPP_v4.png}
-  \caption{Implementation scheme: $dq$ current control, polar conversion of the
-  voltage reference into modulation index $M$ and phase $\delta$, current
-  displacement angle $\varphi$ computed from the power references, OPP lookup table addressed by
-  $(M,\varphi)$ that seeds the real-time optimizer (RT-OPP), harmonic observer
-  of the grid voltage, and pattern generation synchronized with the grid
-  angle $\theta$ of the PLL.}
+  \caption{Implementation scheme: $dq$ current control, OPP lookup table addressed by $(M,\varphi)$ that seeds the real-time optimizer (RT-OPP), harmonic observer of the grid voltage, and pattern generation synchronized with the PLL angle $\theta$.}
   \label{fig:control}
 \end{figure*}
+% ANTES (R20, ronda 3):
+% \caption{Implementation scheme: $dq$ current control, polar conversion of the
+%   voltage reference into modulation index $M$ and phase $\delta$, current
+%   displacement angle $\varphi$ computed from the power references, OPP lookup table addressed by
+%   $(M,\varphi)$ that seeds the real-time optimizer (RT-OPP), harmonic observer
+%   of the grid voltage, and pattern generation synchronized with the grid
+%   angle $\theta$ of the PLL.}
 
 % ============================ S5 ========================================
 \section{OPP Implementation Scheme}
 
-The pattern is designed off-line by solving a nonlinear program
+
+\old{[R11] The pattern is designed off-line by solving a nonlinear program
 for each operating point, stored in a lookup table, and refined online by the
 real-time optimizer of Section~\ref{sec:rt}. The first two stages are
-described next.
+described next.}
 
 
 \subsection{Off-Line Optimization Problem}
@@ -579,14 +584,7 @@ transitions. IEEE~519 is imposed in its two forms: the global 5\pct{} limit on t
 the individual limits $I_{n}^{\text{lim}}$ up to $n=50$, both taken for a
 short-circuit ratio $I_{sc}/I_{L} < 20$. The last one enforces continuity
 with respect to $M$ by bounding the change of every angle between
-consecutive modulation indices by $\Delta\gamma_{\max}$. The
-parameters are summarized in Table~\ref{tab:parametros}. The problem is
-solved for each pair $(M,\varphi)$ of the table, with the continuity
-constraint applied along $M$. Note that \eqref{eq:opp_propuesto} minimizes
-the losses with the TDD and the individual limits as hard constraints. Its
-solution is therefore a low-loss starting point for the real-time stage of
-Section~\ref{sec:rt}, which enforces the harmonic limits through adaptive
-weights in its objective while it keeps minimizing the losses.
+consecutive modulation indices by $\Delta\gamma_{\max}$. The parameters are summarized in Table~\ref{tab:parametros}. The solution of \eqref{eq:opp_propuesto} is a low-loss starting point for the real-time stage of Section~\ref{sec:rt}, which enforces the harmonic limits through adaptive weights instead of hard constraints.
 % Pendiente: valor de Delta gamma_max (no se reporta por ahora).
 \old{The last one enforces continuity with respect to $M$, required for
 Section~\ref{sec:implementacion}. [\dots] Note that \eqref{eq:opp_propuesto}
@@ -594,6 +592,14 @@ minimizes the losses with the distortion as a constraint, whereas the
 real-time stage of Section~\ref{sec:rt} minimizes the distortion with the
 losses as a secondary term: the off-line solution sets the loss level, and
 the online refinement preserves harmonic compliance around it.}
+\old{[R12] The
+parameters are summarized in Table~\ref{tab:parametros}. The problem is
+solved for each pair $(M,\varphi)$ of the table, with the continuity
+constraint applied along $M$. Note that \eqref{eq:opp_propuesto} minimizes
+the losses with the TDD and the individual limits as hard constraints. Its
+solution is therefore a low-loss starting point for the real-time stage of
+Section~\ref{sec:rt}, which enforces the harmonic limits through adaptive
+weights in its objective while it keeps minimizing the losses.}
 
 Problem \eqref{eq:opp_propuesto} was solved in Julia with the interior-point
 solver Ipopt, in three stages: 1000 randomly generated angle sets were
@@ -605,9 +611,7 @@ the same local solver and no mixed-integer or global search is required. On
 20 parallel workers, 440 of the 1000 starts converged to a feasible pattern
 at 3.4~s each, and their re-optimization took 3.8~s per pattern. The LUT
 covers modulation indices between 0.83 and 0.9 and 25 angles $\varphi$
-between $-180^\circ$ and $180^\circ$. Only the modulation indices around
-the operating point are stored; a wider range could be stored but is not
-needed in this application. The whole procedure takes about 45~min.
+between $-180^\circ$ and $180^\circ$.  The whole procedure takes about 45~min.
 % Tiempos: el autor indica que son los mismos de la version de conferencia
 % y que el conjunto completo toma unos 45 min. Rango de M: el autor pide
 % 0.83-0.9 (la tabla real parte en 0.835). Parrafo traido desde el inicio
@@ -945,7 +949,7 @@ harmonic limits of Section~\ref{subsec:rt_con}; with
 $\theta_T=\theta_n=0$ the quadratic form is the squared TDD.
 The weight $q_1 = 1$ only steers the GN step towards the desired
 fundamental, which is later imposed exactly as an equality constraint.
-Since the LCL resonance lies at the 21st harmonic \eqref{eq:fres}, $g_n$
+Since the LCL resonance lies at the 21st harmonic (Section~\ref{sec:filtro}), $g_n$
 peaks at $n = 19$ and $n = 23$, and these two entries dominate
 $\mathbf{Q}$.
 
@@ -1163,13 +1167,7 @@ number of pulses, the losses are locally insensitive to the angles, and
 $\lambda_\ell$ mainly sets the operating point along the distortion axis.
 [Frase del barrido de $\lambda_\ell$: pasa a los resultados RT, comentada
 al final de la Seccion de resultados.]}
-As for the computational cost, $\mathbf{Q}$ is diagonal and $\mathbf{B}_t$,
-$\mathbf{B}_e$ consist of two diagonal blocks. Therefore
-$\mathbf{B}_t^T\mathbf{B}_t$ and $\mathbf{B}_e^T\mathbf{B}_e$ only populate
-the main diagonal and the $\pm d$ off-diagonals of $\mathbf{W}$, and the
-loss terms require $\mathcal{O}(d)$ operations. The dominant cost of the OF
-is $\mathbf{J}^T\mathbf{Q}\mathbf{J}$, with $\mathcal{O}(N_h d^2)$
-operations.
+As for the computational cost, $\mathbf{Q}$ is diagonal and $\mathbf{B}_t$, $\mathbf{B}_e$ consist of diagonal blocks, so the loss terms require $\mathcal{O}(d)$ operations and the dominant term is $\mathbf{J}^T\mathbf{Q}\mathbf{J}$, with $\mathcal{O}(N_h d^2)$ operations.
 \old{[V8] The quadratic residuals of \eqref{eq:rt_fo} do not preserve the relative
 weight of the two loss mechanisms. The gradient of a squared residual is
 proportional to the residual itself: the conduction term enters the step
@@ -1180,6 +1178,13 @@ significant share of the losses, the switching term is thus weighted
 several orders of magnitude below its actual share, so the online stage
 minimizes mainly the conduction losses, whereas the switching losses, with
 a number of events fixed by $d$, remain close to those of the table.}
+\old{[R15] As for the computational cost, $\mathbf{Q}$ is diagonal and $\mathbf{B}_t$,
+$\mathbf{B}_e$ consist of two diagonal blocks. Therefore
+$\mathbf{B}_t^T\mathbf{B}_t$ and $\mathbf{B}_e^T\mathbf{B}_e$ only populate
+the main diagonal and the $\pm d$ off-diagonals of $\mathbf{W}$, and the
+loss terms require $\mathcal{O}(d)$ operations. The dominant cost of the OF
+is $\mathbf{J}^T\mathbf{Q}\mathbf{J}$, with $\mathcal{O}(N_h d^2)$
+operations.}
 
 % Figuras de resultados adelantadas en el fuente para que floten una por
 % pagina junto a su texto (una figure* aparece en la pagina siguiente).
@@ -1194,11 +1199,7 @@ a number of events fixed by $d$, remain close to those of the table.}
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{figuras/Vis_lut/G_raster_sw.png}
-    \caption{(a) Pulse pattern over the grid angle for each $\varphi$ of the
-    table; (b) pattern at $M = 0.87$ and $\varphi = 0^\circ$; (c) number of
-    switching events per $15^\circ$ of grid angle; (d) switching angles as a
-    function of $M$ at $\varphi = 0^\circ$. Solid and dotted lines mark the
-    peaks and the zero crossings of the current.}
+    \caption{(a) Pulse pattern over the grid angle for each $\varphi$ of the table; (b) pattern at $M = 0.87$ and $\varphi = 0^\circ$; (c) switching events per $15^\circ$ of grid angle; (d) switching angles versus $M$ at $\varphi = 0^\circ$. Solid and dotted lines: current peaks and zero crossings.}
     \label{fig:patron_pulsos}
 \end{figure*}
 \subsection{Constraint Handling}
@@ -1254,7 +1255,8 @@ that it consumes at most a fraction $\tau_B$ of the slack of each
 constraint, so the pulses never collapse or overlap. A trust region
 bounds the norm of $\Delta\gv$ to keep \eqref{eq:rt_lin} accurate.}
 
-\textit{Re-seeding:} problem \eqref{eq:opp_propuesto} is non-convex, and
+\textit{Re-seeding:} since \eqref{eq:opp_propuesto} is non-convex, the iteration may settle in a local minimum. The pattern is therefore re-seeded from the LUT, with the weights reset to $\theta_{\min}$, when $\varphi$ moves to another cell of the table (with hysteresis), when the fundamental error persists for several samples, and when the pattern remains out of compliance for many iterations without improving; in the last case the seed alternates between the own cell and its two neighbors in $\varphi$. Since re-seeding only occurs when the operating point changes, which is rare, its transient does not affect the current control loop.
+\old{[R16] \textit{Re-seeding:} problem \eqref{eq:opp_propuesto} is non-convex, and
 the iteration may settle in a local minimum. The pattern is re-seeded from
 the LUT when $\varphi$ moves to another cell of the table (with
 hysteresis), when the fundamental error persists for several samples, and
@@ -1263,7 +1265,7 @@ improving. In the last case the seed alternates between the own cell and
 the two adjacent cells in $\varphi$. The weights are reset to
 $\theta_{\min}$ at each re-seeding. Re-seeding introduces a transient only
 when the operating point changes; since this happens rarely, it does not
-affect the current control loop.
+affect the current control loop.}
 
 % ============================ S7 ========================================
 \begin{figure*}[t]
@@ -1489,11 +1491,7 @@ never the lowest-loss strategy.
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{figuras/ondas_compensacion/ondas_compensacion.png}
-    \caption{Measured harmonic compensation with the RT-OPP at 5~kW, with
-    fifth and seventh harmonics of 8\pct{} and eleventh and thirteenth of
-    4\pct{} in the grid voltage. Top: grid voltage, grid current and
-    converter voltage, with the compensation enabled at $t = 0.3$~s.
-    Bottom: grid current spectrum without and with compensation.}
+    \caption{Measured harmonic compensation with the RT-OPP at 5~kW, with 8\pct{} fifth and seventh and 4\pct{} eleventh and thirteenth harmonics in the grid voltage. Top: grid voltage, grid current and converter voltage; compensation enabled at $t = 0.3$~s. Bottom: grid current spectrum.}
     \label{fig:compensacion}
 \end{figure}
 Figs.~\ref{fig:comp_gdpwm} and~\ref{fig:comp_pwm} compare the model with measurements on the 10~kW prototype at eight operating points. The RT-OPP yields the lowest measured losses at every point. Against SV-GDPWM, it reduces the measured losses by 41.9\pct{} on average and by up to 47.9\pct{}, beyond the 36.0\pct{} predicted by the model at seven of the eight points. Against PWM, it saves 11.4\pct{} on average and up to 18.8\pct{} at $I_d = 15$~A. The gap with the model comes from a loss offset between measurement and model, discussed next.
@@ -1614,7 +1612,8 @@ measured losses from 13.23 to 12.40~W, a reduction of 6.3\pct{}.}
 
 % ============================ S8 ========================================
 \section{Conclusions}
-This work presented a loss-minimizing multipolar OPP for a grid-connected three-level SiC T-Type converter, together with a real-time stage that keeps it compliant with IEEE~519, and validated both on a 10~kW prototype. Replacing the integer level constraint by two linear inequalities on the virtual angles turns the multipolar OPP into a purely continuous nonlinear program, and the conduction and switching loss models of the T-Type, expressed directly in the virtual angles, let the optimizer minimize the losses explicitly: with Ipopt in Julia, the complete $(M,\varphi)$ table with $d=19$ is obtained in about 45~min, without any mixed-integer or global search.
+This work presented a loss-minimizing multipolar OPP for a grid-connected three-level SiC T-Type converter, together with a real-time stage that keeps it compliant with IEEE~519, and validated both on a 10~kW prototype. Replacing the integer level constraint by two linear inequalities on the virtual angles, and expressing the conduction and switching losses of the T-Type directly in those angles, turns the design into a continuous nonlinear program that minimizes the losses explicitly. With Ipopt in Julia, the complete $(M,\varphi)$ table with $d=19$ is obtained in about 45~min, without any mixed-integer or global search.
+\old{[R21] This work presented a loss-minimizing multipolar OPP for a grid-connected three-level SiC T-Type converter, together with a real-time stage that keeps it compliant with IEEE~519, and validated both on a 10~kW prototype. Replacing the integer level constraint by two linear inequalities on the virtual angles turns the multipolar OPP into a purely continuous nonlinear program, and the conduction and switching loss models of the T-Type, expressed directly in the virtual angles, let the optimizer minimize the losses explicitly: with Ipopt in Julia, the complete $(M,\varphi)$ table with $d=19$ is obtained in about 45~min, without any mixed-integer or global search.}
 
 The measurements confirm the benefit of this formulation. At equal harmonic compliance, the RT-OPP yields the lowest losses at every measured operating point, 42\pct{} below SV-GDPWM on average and up to 48\pct{}, and 11\pct{} below PWM on average and up to 19\pct{}. The off-line optimizer spends the whole distortion margin allowed by the standard on reducing the losses, a margin that a classical OPP, which minimizes the distortion, cannot access. The real-time optimizer, with one Gauss--Newton iteration per update, then restores compliance with the individual IEEE~519 limits within about one fundamental period under grid background distortion: it lowers the measured current TDD from 29.5 to 3.9\pct{}, and compensating a fifth harmonic of 8\pct{} also reduces the measured losses by 6.3\pct{}. Since the patterns are corrected online, the RT-OPP needs a table of only 34~kB, whereas covering the grid background distortion off-line would require about 76~TB.
 

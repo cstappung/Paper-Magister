@@ -1,0 +1,190 @@
+RESPUESTAS - Ronda 3 - Recortes para bajar a 11-12 paginas
+Generado: 3/12/2026, 3:44:55 a.m.
+Respondidas: 22 de 22
+
+[R0] Resumen -- ENTENDIDO, OK
+  Tu comentario: Pedido: bajar el paper a 11-12 paginas.
+
+[R1] VI-A. Experimental Setup -- NO CAMBIAR
+  Tu comentario: Sacar la Tabla V (equipos) y nombrar los modelos en el texto.
+
+[R2] VI-D. Loss Comparison -- NO CAMBIAR
+  Tu comentario: Sacar la Fig. 7 (perdidas del modelo en el plano Id-Iq) y dejar sus numeros en el texto (opcional, el recorte mas grande).
+
+[R3] VI. Figuras de perdidas -- NO CAMBIAR
+  Tu comentario: Achicar la Fig. 7 (perdidas del modelo) de 0.8 a 0.7 del ancho.
+
+[R4] III-A. Conduction Losses -- NO CAMBIAR
+  Tu comentario: Sacar la Tabla I (estados de conduccion) y decirlo en una frase.
+
+[R5] V. Real-Time Implementation -- NO CAMBIAR
+  Tu comentario: Sacar el Algoritmo 1 (opcional).
+
+[R6] VI. Figs. 5, 8 y 9 (tamano) -- NO CAMBIAR
+  Tu comentario: Achicar las Figs. 8 y 9 (perdidas modelo/medicion) al 85 % del ancho.
+
+[R7] VI. Figs. 5, 8 y 9 (tamano) -- NO CAMBIAR
+  Tu comentario: Achicar la Fig. 5 (patrones de pulsos) al 90 % del ancho.
+
+[R8] I. Introduction -- NO CAMBIAR
+  Tu comentario: Acortar el parrafo del T-Type (segundo de la introduccion).
+
+[R9] II. Multipolar Harmonic Formulation -- NO CAMBIAR
+  Tu comentario: Sacar el parrafo de entrada de la Seccion II ("This section formulates...").
+
+[R10] II-D. LCL Filter -- APLICAR
+  Tu comentario: Poner la frecuencia de resonancia en linea, sin ecuacion aparte.
+
+[R11] IV. OPP Implementation Scheme -- APLICAR
+  Tu comentario: Sacar el parrafo de entrada de la Seccion IV ("The pattern is designed off-line...").
+
+[R12] IV-A. Off-Line Optimization Problem -- APLICAR
+  Tu comentario: Acortar el cierre del parrafo de las restricciones de (6) y una frase del de Ipopt.
+
+[R13] V. Real-Time Implementation -- NO CAMBIAR
+  Tu comentario: Acortar el final del parrafo de entrada de la Seccion V.
+
+[R14] V-C. Loss Terms -- NO CAMBIAR
+  Tu comentario: Pasar las matrices B_t y B_e a texto en linea.
+
+[R15] V-D. Local Quadratic Problem -- APLICAR
+  Tu comentario: Acortar el parrafo del costo computacional.
+  Comentario: Si pero creo que esta raro esto " cost is that of" no deberia ser mejor algo como it is o algo del esstilo? 
+
+[R16] V-E. Constraint Handling -- APLICAR
+  Tu comentario: Acortar el parrafo de re-siembra.
+  Comentario: SI pero deja algo que pasa posco los cambios y que no afectan al control, en el fondo lo que ya estaba  pero mas breve.
+
+[R17] VI. Simulation and Experimental Results -- NO CAMBIAR
+  Tu comentario: Sacar el parrafo de entrada de la Seccion VI.
+
+[R18] VI-D. Loss Comparison -- NO CAMBIAR
+  Tu comentario: Reescribir mas corto el parrafo del offset entre modelo y medicion.
+
+[R19] VI-D. Loss Comparison -- NO CAMBIAR
+  Tu comentario: Sacar el cierre "Even so, the improvement is consistent...".
+
+[R20] Captions de las Figs. 3, 5 y 10 -- APLICAR
+  Tu comentario: Acortar tres captions.
+
+[R21] VII. Conclusions -- APLICAR
+  Tu comentario: Acortar el primer parrafo de las conclusiones.
+  Comentario: De paso cambia explicitly: with y sacale ese conector de ":"
+
+=== DATOS PARA CLAUDE (no editar debajo de esta linea) ===
+{
+ "ronda": 3,
+ "generado": "2026-12-03T06:44:55.994Z",
+ "respuestas": {
+  "R0": {
+   "estado": "ok",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R1": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R2": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R3": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R4": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R5": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R6": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R7": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R8": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R9": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R10": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R11": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R12": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R13": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R14": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R15": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": "Si pero creo que esta raro esto \" cost is that of\" no deberia ser mejor algo como it is o algo del esstilo? "
+  },
+  "R16": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": "SI pero deja algo que pasa posco los cambios y que no afectan al control, en el fondo lo que ya estaba  pero mas breve."
+  },
+  "R17": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R18": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R19": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R20": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "R21": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": "De paso cambia explicitly: with y sacale ese conector de \":\""
+  }
+ }
+}
