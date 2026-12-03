@@ -1,0 +1,72 @@
+RESPUESTAS - Ronda 2 - Lo que quedo abierto de la ronda 1 y el dato de la LUT
+Generado: 3/12/2026, 2:48:39 a.m.
+Respondidas: 7 de 7
+
+[I9] Introduction -- APLICAR
+  Tu comentario: Ronda 1: "Verificar esto" (MP3C). Tu respuesta: "Como funciona este loop y todo por favor, a ver si vale ponerlo".
+
+[V3] II-B y V-B. Conjunto de armonicos -- APLICAR
+  Tu comentario: Ronda 1: "n in N, n >= 5" marcado. Tu respuesta: "Eso, decir N_h con n distinto de 1, algo un poco mas formal".
+
+[V8] V-D. Local Quadratic Problem -- APLICAR
+  Tu comentario: Ronda 1: azul "Genial esto, solo revisar que estamos bien". Tu respuesta: "Lo que esta en azul arriba de eso quiero sacarlo, ve si hay que cambiar algo al sacarlo".
+
+[VI5] VI-D. Loss Comparison -- ENTENDIDO, OK
+  Tu comentario: Ronda 1, tu respuesta: "Me gustaria que lo llames SV-GDPWM y expliques que en el fondo es una adaptacion del que propone el paper, pero generalizado por mi, por eso el SV que le agregue yo".
+  Comentario: Lo centra en el peak de corriente
+
+[VI7] VI-D. Loss Comparison -- APLICAR CON CAMBIOS
+  Tu comentario: Ronda 1: "Necesito esto mas concreto, mas como una victoria". Tu respuesta: "Esta bien pero mejor no poner eso de los 2.5 W a Id 15, y en vez de menos del predicho, di algo con un offset de perdidas que se explicara mas adelante".
+  Texto final:
+    Figs.~\ref{fig:comp_gdpwm} and~\ref{fig:comp_pwm} compare the model with measurements on the 10~kW prototype at eight operating points. The RT-OPP yields the lowest measured losses at every point. Against SV-GDPWM, it reduces the measured losses by 41.9\pct{} on average and by up to 47.9\pct{}, beyond the 36.0\pct{} predicted by the model at seven of the eight points. Against PWM, it saves 11.4\pct{} on average and up to 18.8\pct{} at $I_d = 15$~A. The gap with the model comes from a loss offset between measurement and model, discussed next.
+
+[C4] VII. Conclusions -- APLICAR
+  Tu comentario: Ronda 1, tus respuestas. C3: "Creo que deberias decir que OPP clasico no puede acceder, mas que no lo usa". C4: "Esta bien la propuesta, pero dices 34 % menos que PWM, supongo que es lo simulado; los datos que importan para la conclusion son los experimentales. Y no me convence del todo esta conclusion tipo listado primero, segundo, tercero, cuarto".
+
+[L1] V. Real-Time Implementation (nuevo) -- APLICAR (opcion B)
+  Tu comentario: Tu pedido: "proponer donde incorporar un dato importante sobre los tamanos de LUT que se ahorra un RT-OPP" (captura con la tabla).
+  Comentario: tambien creo que es importante que esto se mencione en la conclusion de alguna forma breve.
+
+=== DATOS PARA CLAUDE (no editar debajo de esta linea) ===
+{
+ "ronda": 2,
+ "generado": "2026-12-03T05:48:39.291Z",
+ "respuestas": {
+  "I9": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V3": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V8": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI5": {
+   "estado": "ok",
+   "opcion": 0,
+   "comentario": "Lo centra en el peak de corriente"
+  },
+  "VI7": {
+   "estado": "editar",
+   "opcion": 0,
+   "comentario": "",
+   "texto": "Figs.~\\ref{fig:comp_gdpwm} and~\\ref{fig:comp_pwm} compare the model with measurements on the 10~kW prototype at eight operating points. The RT-OPP yields the lowest measured losses at every point. Against SV-GDPWM, it reduces the measured losses by 41.9\\pct{} on average and by up to 47.9\\pct{}, beyond the 36.0\\pct{} predicted by the model at seven of the eight points. Against PWM, it saves 11.4\\pct{} on average and up to 18.8\\pct{} at $I_d = 15$~A. The gap with the model comes from a loss offset between measurement and model, discussed next."
+  },
+  "C4": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "L1": {
+   "estado": "aplicar",
+   "opcion": 1,
+   "comentario": "tambien creo que es importante que esto se mencione en la conclusion de alguna forma breve."
+  }
+ }
+}
