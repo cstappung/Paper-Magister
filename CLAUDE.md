@@ -58,6 +58,11 @@ Bitacora de cambios y pendientes: `docs/BITACORA.md` (mantenerla al dia).
 - Figuras: una `figure*` por pagina (`dbltopnumber` = 1, `[t]` sin `!`);
   las de resultados estan adelantadas en el fuente para caer junto a su
   texto. Si cambia el texto, recompilar y revisar que sigan repartidas.
+  Las Figs. 5 y 6 (patrones y TDD) comparten un flotante, igual que las 8 y 9.
+- `main_final_tem.tex` (plantilla journal) es la version que el autor compila
+  ahora en Overleaf, con el `IEEEtran.cls` del repo (no el de la plantilla).
+  Cada cambio a `MAIN_FINAL.tex` se replica ahi; revisar tambien su ultima
+  pagina (referencias a la izquierda, biografias arriba a la derecha).
 
 ## Archivos
 
