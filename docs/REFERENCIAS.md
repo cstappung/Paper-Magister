@@ -93,3 +93,10 @@ orbit.dtu.dk. Verificar volumen y paginas en IEEE Xplore antes de citar.
 | Clave | Referencia | Nota |
 |---|---|---|
 | `hava_gdpwm` | A. M. Hava, R. J. Kerkman, T. A. Lipo, "A high-performance generalized discontinuous PWM algorithm," IEEE TIA, vol. 34, no. 5, pp. 1059-1071, 1998 | Origen de GDPWM (benchmark SV-GDPWM). Verificar en IEEE Xplore; si el autor usa otra referencia para la version SV de tres niveles, reemplazar |
+
+## Estrategia de comparacion (2026-12-03)
+
+- J.-H. Park and K.-B. Lee, "Performance improvement for reduction of
+  resonance in a grid-connected inverter system using an improved DPWM
+  method," Energies, vol. 11, no. 1, p. 113, 2018, doi:10.3390/en11010113.
+  Es la DPWM que se usa como benchmark (no SV-GDPWM de Hava).

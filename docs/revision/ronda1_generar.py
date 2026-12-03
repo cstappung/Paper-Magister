@@ -383,6 +383,150 @@ por_id('III3')['ver_despues'] = r"t_i(\gv)=\left|\int_{\gamma_i-\varphi}^{\gamma
 por_id('V2')['ver_antes'] = r"q_n=\big(w_{\mathrm{TDD}}+\theta_T+\theta_n\big)\left(\frac{V_{dc}\,g_n}{2\,I_{nom}}\right)^{2}"
 por_id('V2')['ver_despues'] = r"q_n=\big(1+\theta_T+\theta_n\big)\left(\frac{V_{dc}\,g_n}{2\,I_{nom}}\right)^{2}"
 
-json.dump({'ronda': 1, 'fecha': '2026-12-03', 'titulo': 'Revision del PDF anotado a mano',
+# ======================================================================
+# v2 (2026-12-03): con el PPT del autor, el paper de la DPWM y su respuesta
+# sobre los puntos verdes. Se reescriben III3, V5, V6 y VI5, se agrega VI11
+# y se quitan P1-P3 (ya respondidas).
+# ======================================================================
+items[:] = [x for x in items if x['id'] not in ('P1', 'P2', 'P3')]
+TI_NUEVA = r"""    t_i(\gv) = \left|\frac{\Delta_i}{2}-\frac{\sin 2(\gamma_{i+d}-\varphi)-\sin 2(\gamma_i-\varphi)}{4}\right|,"""
+x = por_id('III3')
+x.update(
+    marca='"Revisar formulacion. Dejar mejor sin la primitiva".',
+    entendi='Escribir t_i con su forma cerrada directa, como en tu PPT (lamina 7), sin definir G.',
+    original=seg('t_i(\\gv) = \\big|\\,G(\\gamma_{i+d}-\\pi-\\varphi) - G(\\gamma_i-\\varphi)\\,\\big|,', '\\frac{\\sin 2\\theta}{4},'),
+    propuesta=TI_NUEVA,
+    nota='Sigue tu PPT: J_i = |Delta_i/2 - (sin 2gamma_{i+d} - sin 2gamma_i)/4|, con Delta_i = gamma_{i+d} - pi - gamma_i, agregando phi. Es exactamente lo mismo que antes (lo verifique: G(gamma_{i+d}-pi-phi) - G(gamma_i-phi) da esa expresion), solo que sin la funcion G. Abajo van los dos cambios de texto que arrastra.',
+    ver_antes=r"t_i(\gv)=\big|\,G(\gamma_{i+d}-\pi-\varphi)-G(\gamma_i-\varphi)\,\big|,\quad G(\theta)=\frac{\theta}{2}-\frac{\sin 2\theta}{4}",
+    ver_despues=r"t_i(\gv)=\left|\frac{\Delta_i}{2}-\frac{\sin 2(\gamma_{i+d}-\varphi)-\sin 2(\gamma_i-\varphi)}{4}\right|,\qquad \Delta_i=\gamma_{i+d}-\pi-\gamma_i")
+x['extras'] = []
+extra('III3', 'Frase despues de la ecuacion (define Delta_i en vez de G)',
+      seg('where $G$ is a primitive of $\\sin^2\\theta$.'),
+      'where $\\Delta_i = \\gamma_{i+d}-\\pi-\\gamma_i$ is the signed width of the pulse.')
+extra('III3', 'Final del parrafo de P_cond',
+      seg('Since $G$ is monotonically increasing, $t_i$ is continuous in $\\gv$ and'),
+      'Since the integrand is nonnegative, $t_i$ grows with the pulse width; it is continuous in $\\gv$ and')
+
+V5_NUEVO = r"""\textit{Conduction:} the closed form \eqref{eq:t_i} is taken with its sign,
+%
+\begin{equation}
+  t_i(\gv) = \frac{\Delta_i}{2}-\frac{\sin 2(\gamma_{i+d}-\varphi)-\sin 2(\gamma_i-\varphi)}{4}.
+  \label{eq:rt_T}
+\end{equation}
+%
+Since \eqref{eq:pcond_final} decreases as the $|t_i|$ grow, the online stage
+uses the conduction term
+%
+\begin{equation}
+  \tilde{P}_{cond}(\gv) = c\sum_{i=1}^{d} t_i^2(\gv) = c\,\|\mathbf{t}(\gv)\|^2,
+  \qquad c = r_{ds,on}I_{cond}^2,
+  \label{eq:rt_pcond}
+\end{equation}
+%
+which grows with the pulse widths and needs no absolute value. With
+$\partial t_i/\partial\gamma_i = -\sin^2(\gamma_i-\varphi)$ and
+$\partial t_i/\partial\gamma_{i+d} = \sin^2(\gamma_{i+d}-\varphi)$, the
+vector $\mathbf{t} = [t_1,\dots,t_d]^T$ is linearized as
+$\mathbf{t}(\gv+\Delta\gv) \approx \mathbf{t}^0 - \mathbf{B}_t\Delta\gv$,
+with
+%
+\begin{align}
+  \mathbf{B}_t &= \big[\,\mathrm{diag}(\mathbf{p}),\
+                  -\mathrm{diag}(\mathbf{p}')\,\big], \nonumber\\
+  p_i &= \sin^2(\gamma_i-\varphi), \quad
+  p'_i = \sin^2(\gamma_{i+d}-\varphi).
+  \label{eq:rt_BP}
+\end{align}
+
+\textit{Switching:} the energy per ampere of the $i$-th pulse in
+\eqref{eq:p_sw} is
+%
+\begin{equation}
+  e_i(\gv) = E_{on}\big|\sin(\gamma_i-\varphi)\big|
+           + E_{off}\big|\sin(\gamma_{i+d}-\varphi)\big|,
+  \label{eq:rt_S}
+\end{equation}
+%
+and the online stage uses the switching term
+%
+\begin{equation}
+  \tilde{E}_{sw}(\gv) = \sum_{i=1}^{d} e_i^2(\gv) = \|\mathbf{e}(\gv)\|^2.
+  \label{eq:rt_psw}
+\end{equation}
+%
+The vector $\mathbf{e} = [e_1,\dots,e_d]^T$ is linearized as
+$\mathbf{e}(\gv+\Delta\gv) \approx \mathbf{e}^0 - \mathbf{B}_e\Delta\gv$,
+with
+%
+\begin{align}
+  \mathbf{B}_e &= \big[\,\mathrm{diag}(\mathbf{s}),\
+                  \mathrm{diag}(\mathbf{s}')\,\big], \nonumber\\
+  s_i  &= -E_{on}\cos(\gamma_i-\varphi)\,\sigma_i, \nonumber\\
+  s'_i &= -E_{off}\cos(\gamma_{i+d}-\varphi)\,\sigma_{i+d},
+  \label{eq:rt_BS}
+\end{align}
+%
+where $\sigma_i = \mathrm{sgn}\big(\sin(\gamma_i-\varphi)\big)$."""
+x = por_id('V5')
+x.update(tipo='cambio',
+    marca='"Aqui igual hay que mejorar esta formulacion" en (14) y "Tengo un PPT con las formulas que me gustan, para esto pidemelas" en (15)-(19).',
+    entendi='Rehacer V-C con la estructura de tu PPT (laminas 7-11): t_i en forma cerrada, y las perdidas como normas al cuadrado c||t||^2 y ||e||^2, que es justo lo que usa el problema local.',
+    original=seg('\\textit{Conduction:} the integral over each pulse is taken with its sign,', 'sgn}\\big(\\sin(\\gamma_i-\\varphi)\\big)$.'),
+    propuesta=V5_NUEVO,
+    nota='Cambios respecto de hoy: (14) sin G, igual que III3; (15) deja de repetir P_cond de la Seccion III y pasa a ser tu P_con = c||J||^2 del PPT; (18) pasa a ser tu E_sw = ||S||^2. Mantengo los nombres t, e, B_t, B_e del paper (en tu PPT son T, S, B_P, B_S; en el paper se evito S para no confundir con los interruptores S1-S4) y mantengo el valor absoluto en e_i, que en el PPT no esta: sin el, si el encendido y el apagado de un pulso ocurren con corrientes de distinto signo, sus energias se restarian dentro de e_i. Como (15) y (18) cambian de significado, en V-D hay que apuntar a (7) y (8) donde se habla de los factores del modelo (abajo).')
+x['imgs'] = [crop('V5', 7, (0, 160, 940, 1400))]
+x['ver_antes'] = r"t_i(\gv)=G(\gamma_{i+d}-\pi-\varphi)-G(\gamma_i-\varphi),\qquad P_{cond}(\gv)=r_{ds,on}I_{cond}^2\Big(1-\frac{1}{\pi}\sum_{i=1}^{d}|t_i(\gv)|\Big)"
+x['ver_despues'] = r"t_i(\gv)=\frac{\Delta_i}{2}-\frac{\sin 2(\gamma_{i+d}-\varphi)-\sin 2(\gamma_i-\varphi)}{4},\qquad \tilde{P}_{cond}=c\,\|\mathbf{t}(\gv)\|^2,\qquad \tilde{E}_{sw}=\|\mathbf{e}(\gv)\|^2"
+x['extras'] = []
+extra('V5', 'Inicio de V-C', seg('same current $I_{cond}$, with one change that makes them suitable for a GN', 'removed from the conduction term.'),
+      'same current $I_{cond}$, and written as squared norms, which suit a GN step and remove the absolute values from the conduction term.')
+extra('V5', 'V-D: el factor del modelo de conduccion ahora es el de (7)',
+      seg('the factor $c/\\pi$ of \\eqref{eq:rt_pcond}'), 'the factor $c/\\pi$ of \\eqref{eq:pcond_final}')
+extra('V5', 'V-D: el factor del modelo de conmutacion ahora es el de (8)',
+      seg('$2f_1I_{cond}$ of \\eqref{eq:rt_psw}.'), '$2f_1I_{cond}$ of \\eqref{eq:p_sw}.')
+extra('V5', 'V-D: la tabla minimiza el modelo de (7) y (8)',
+      seg('the table already minimizes \\eqref{eq:rt_pcond} and \\eqref{eq:rt_psw} at'),
+      'the table already minimizes \\eqref{eq:pcond_final} and \\eqref{eq:p_sw} at')
+
+V6_A = r"""  \min_{\Delta\gv}\ \
+  \big\|\mathbf{x}_e - \mathbf{J}\Delta\gv\big\|_{\mathbf{Q}}^2
+  - \lambda_{\ell}\,c\,\big\|\mathbf{t}^0 - \mathbf{B}_t\Delta\gv\big\|^2
+  \\
+  + \lambda_{\ell}\big\|\mathbf{e}^0 - \mathbf{B}_e\Delta\gv\big\|^2
+  + \lambda_u\big\|\Delta\gv\big\|^2,
+  \label{eq:rt_fo}
+\end{multline}
+%
+where $\lambda_{\ell}$ weights the losses"""
+V6_B = V6_A.replace(r"- \lambda_{\ell}\,c\,\big\|", r"- \lambda_{\ell}\big\|").replace(
+    r"where $\lambda_{\ell}$ weights the losses",
+    r"where $\mathbf{t}^0$ and $\mathbf{B}_t$ are scaled by $\sqrt{c}$, $\lambda_{\ell}$ weights the losses")
+x = por_id('V6')
+x.update(propuesta=V6_A,
+    entendi='Quitar los 1/2 de (20). Sobre meter c en B: tu PPT (lamina 10) la deja afuera, asi que la propuesta principal la deja afuera y la opcion B la mete.',
+    nota='Los 1/2 estan en todos los terminos: quitarlos no cambia el minimo ni las ecuaciones normales (21). c puede ir dentro (opcion B, escalando t y B_t por raiz de c, y entonces desaparece de (21)), pero con V5 c ya queda definida en (15) como en tu PPT, asi que dejarla afuera (opcion A) se lee mas directo. Lo compile: sigue en dos lineas y cabe en la columna.',
+    opciones=[{'titulo': 'B: c dentro de B_t', 'texto': V6_B}],
+    ver_despues=r"\min_{\Delta\gv}\ \big\|\mathbf{x}_e-\mathbf{J}\Delta\gv\big\|_{\mathbf{Q}}^2-\lambda_\ell\,c\,\big\|\mathbf{t}^0-\mathbf{B}_t\Delta\gv\big\|^2+\lambda_\ell\big\|\mathbf{e}^0-\mathbf{B}_e\Delta\gv\big\|^2+\lambda_u\big\|\Delta\gv\big\|^2")
+
+x = por_id('VI5')
+x.update(tipo='cambio',
+    entendi='La estrategia de comparacion es la DPWM de Park y Lee (Energies 2018): basada en portadora, inyecta sexto armonico al offset para que el enclavamiento sea suave. Corregir la descripcion y la cita.',
+    propuesta=r"""pulse-width modulation (PWM) at 2850~Hz and the discontinuous PWM (DPWM) of \cite{park_dpwm} at 4050~Hz, a carrier-based scheme that adds a sixth-harmonic offset so that each phase is softly clamped to P or N around the peak of its current.""",
+    nota='Lo que dice el paper (Park y Lee, Energies 11(1):113, 2018): parte de la DPWM de 60 grados (offset a partir del maximo y minimo de las referencias), le suma un sexto armonico para que el offset cambie suave ("softly clamped to the DC-bus"), reduce el enclavamiento de 60 a 30 grados y asi baja la resonancia del LCL. Es para NPC de 3 niveles con LCL.\n\nPREGUNTA: en tu implementacion, ¿el enclavamiento esta centrado en el peak de la CORRIENTE (como dice hoy el paper y usan las explicaciones de perdidas) o en el peak de la TENSION (como la DPWM de Park)? Si es la tension, hay que cambiar "of its current" por "of its voltage" y revisar dos explicaciones de perdidas. Respondelo en el comentario.\n\nEl nombre "SV-GDPWM" lo cambio en VI11.')
+x['extras'] = []
+extra('VI5', 'Bibliografia: la cita de Hava (GDPWM) se reemplaza por la de Park y Lee',
+      seg('\\bibitem{hava_gdpwm}', 'pp. 1059--1071, Sep. 1998.'),
+      '\\bibitem{park_dpwm}\nJ.-H. Park and K.-B. Lee, ``Performance improvement for reduction of resonance in a grid-connected inverter system using an improved DPWM method,\'\' \\emph{Energies}, vol. 11, no. 1, p. 113, Jan. 2018, doi: 10.3390/en11010113.')
+
+item(id='VI11', pag=9, seccion='VI-D. Loss Comparison', tipo='cambio', imgs=[crop('VI5', 9, (940, 2060, 1870, 2421))],
+     marca='"No es space vector..." (mismo comentario de VI5).',
+     entendi='Cambiar el nombre "SV-GDPWM" por "DPWM" en todo el paper.',
+     original='SV-GDPWM', propuesta='DPWM',
+     nota='Son %d apariciones en texto, captions, tabla, abstract y conclusiones; se cambian todas. Las figuras 6, 7 y 8 tambien dicen SV-GDPWM en sus rotulos: esas las cambias tu en las figuras.' % s.count('SV-GDPWM'))
+
+# VI11 va justo despues de VI5
+_v = por_id('VI11'); items.remove(_v); items.insert(items.index(por_id('VI5')) + 1, _v)
+
+json.dump({'ronda': 1, 'fecha': '2026-12-03', 'titulo': 'Revision del PDF anotado a mano (v2: con tu PPT y el paper de la DPWM)',
            'items': items}, open(os.path.join(OUT, 'ronda1.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(items), 'items')
