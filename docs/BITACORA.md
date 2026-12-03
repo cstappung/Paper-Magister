@@ -774,3 +774,11 @@ responde. (Agregada a CLAUDE.md.)
   exacto compilando `main_final_tem.tex` con el `IEEEtran.cls` del repo.
 - Pendiente de figuras (del autor): en la Fig. 5 nueva siguen "Current phase"
   y M hasta 0.91; en la Fig. 7 la leyenda dice "PD-PWM" y el texto "PWM".
+- Ec. (7) con espacio de sobra (aviso del autor): la columna izquierda de la
+  p. 4 quedaba corta (la Seccion IV y el problema (8) no caben y no se pueden
+  cortar) y `\flushbottom` repartia el sobrante en los espacios de las
+  ecuaciones. Ahora `\raggedbottom` en ambas versiones: el sobrante queda al
+  pie de la columna. En `main_final_tem.tex` el espacio tras las biografias
+  pasa a `filll` (con `fill` volvian a separarse).
+- Tablas: se saco `\rowcolor{Gray}` del encabezado de todas; con `tabular*`
+  el gris salia cortado entre columnas.

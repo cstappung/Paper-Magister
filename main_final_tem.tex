@@ -76,6 +76,10 @@
 % Una figura a dos columnas por pagina: reparte las figuras de resultados.
 % Las figure* van con [t] (sin !) para que se respete este limite.
 \setcounter{dbltopnumber}{1}
+% Sin estirar los espacios verticales para llenar cada columna: con
+% \flushbottom (defecto de IEEEtran) una columna corta separaba de mas las
+% ecuaciones, p. ej. la (7). El sobrante queda al pie de la columna.
+\raggedbottom
 
 %=========================================================================
 \begin{document}
@@ -418,7 +422,7 @@ fundamental of the modulated voltage and the converter current.
     \bgroup
     \def\arraystretch{1.0}
     \begin{tabular}{c c}         \toprule
-            \rowcolor{Gray}
+            % (encabezados sin \rowcolor en todas las tablas: con tabular* el gris quedaba cortado)
         State & Conducting devices \\ \midrule
         P & $S_1$ \\
         O & $S_2 + S_3$ \\
@@ -496,7 +500,6 @@ transistor switches without losses.}
     \def\arraystretch{1.0}
     \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cccc@{}}
         \toprule
-        \rowcolor{Gray}
         Transition & Condition & Lossy Sw & ZVS Sw \\
         \midrule
         $P \rightarrow 0$ & $I > 0$ & $S_1$ off & $S_3$ on \\
@@ -641,7 +644,6 @@ between $-180^\circ$ and $180^\circ$.  The whole procedure takes about 45~min.
     \setlength{\tabcolsep}{4pt}
     \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcr@{}}
         \toprule
-        \rowcolor{Gray}
         Parameter & Symbol & Value \\ \midrule
         Rated power & $P_{nom}$ & 10 kW \\
         DC-link voltage & $V_{dc}$ & 750 V \\
@@ -873,7 +875,6 @@ listed in Table~\ref{tab:rt_param}.
     \setlength{\tabcolsep}{4pt}
     \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcr@{}}
         \toprule
-        \rowcolor{Gray}
         Parameter & Symbol & Value \\ \midrule
         Control period             & $T_s$                 & 200 $\mu$s \\
         Pulses per half-cycle      & $d$                   & 19 \\
@@ -1331,7 +1332,6 @@ CHB011M12GM4T T-Type module.
     \setlength{\tabcolsep}{4pt}
     \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ll@{}}
         \toprule
-        \rowcolor{Gray}
         Equipment & Model \\ \midrule
         DC sources (2, in parallel) & ITECH IT6006C-800-25 \\
         Grid emulator               & NHR 9410 \\
@@ -1855,7 +1855,7 @@ doi: 10.3390/en11010113.
 % Ultima pagina: las referencias terminan en la columna izquierda y las
 % biografias van juntas arriba de la derecha. IEEEtran pone un espacio
 % elastico (fil) antes de cada biografia que las reparte hasta el pie; el
-% \vspace con fill del final se lleva todo ese espacio. Si las referencias
+% \vspace con filll del final se lleva todo ese espacio. Si las referencias
 % llegan a pasar a la columna derecha, sacar el \newpage.
 \newpage
 % Biografias: texto pendiente; la caja reserva el lugar de la foto
@@ -1870,6 +1870,6 @@ interests.]
 [Biography pending, about 100 words: degrees, current position, research
 interests.]
 \end{IEEEbiography}
-\vspace*{0pt plus 1fill}
+\vspace*{0pt plus 1filll}
 
 \end{document}
