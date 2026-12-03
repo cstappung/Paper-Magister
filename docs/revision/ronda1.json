@@ -66,7 +66,8 @@
    "original": "\\cite{yang_sic_gan}: the thermal balance tilts\ntowards conduction, which is where the T-Type outperforms the NPC.",
    "propuesta": "\\cite{yang_sic_gan}. The thermal balance therefore tilts towards conduction, which is where the T-Type outperforms the NPC.",
    "opciones": [],
-   "nota": ""
+   "nota": "",
+   "sin_old": true
   },
   {
    "id": "I2",
@@ -81,7 +82,8 @@
    "original": "The usual objection, that $S_1$ and $S_4$ must withstand the full",
    "propuesta": "The usual objection, that the outer switches must withstand the full",
    "opciones": [],
-   "nota": ""
+   "nota": "",
+   "sin_old": true
   },
   {
    "id": "I3",
@@ -96,7 +98,8 @@
    "original": "quality; below about 1~kHz, programmed modulation offers a superior harmonic",
    "propuesta": "quality; below about 1~kHz, the range of this work, programmed modulation offers a superior harmonic",
    "nota": "Yo lo dejaria: 950 Hz por dispositivo queda justo bajo ese umbral y justifica usar OPP. La propuesta lo conecta con el trabajo. Si prefieres dejarlo como esta, marca \"No cambiar\".",
-   "opciones": []
+   "opciones": [],
+   "sin_old": true
   },
   {
    "id": "I4",
@@ -357,7 +360,8 @@
    "original": "at the control rate of 5~kHz.",
    "propuesta": "at the sampling rate of 5~kHz.",
    "opciones": [],
-   "nota": ""
+   "nota": "",
+   "sin_old": true
   },
   {
    "id": "IV2",
@@ -387,7 +391,8 @@
    "original": "The optimizer is implemented as a MATLAB Function block and executed on an\nOPAL-RT OP4510 with $T_s=200~\\mu$s.\n\\upd{Pendiente (autor): tiempo de ejecucion medido del optimizador en el\nOP4510 frente a $T_s = 200~\\mu$s; agregarlo aqui y en el abstract.}\nThe harmonic limits are not projected onto\nthe linearized model; they enter the objective function (OF) as weights\nthat adapt to the exact spectrum of the applied pattern. The LUT, addressed\nby both $M$ and $\\varphi$, only provides the initial pattern and the\nre-seeding points.",
    "propuesta": "The optimizer is implemented as a MATLAB function and executed on an OPAL-RT OP4510 with $T_s=200~\\mu$s. The harmonic limits are not projected onto the linearized model; they enter the objective function (OF) as weights that adapt to the exact spectrum of the applied pattern.",
    "nota": "La nota roja oculta del tiempo de ejecucion pendiente que esta entre medio se mantiene.",
-   "opciones": []
+   "opciones": [],
+   "sin_old": true
   },
   {
    "id": "V2",
@@ -411,7 +416,8 @@
     }
    ],
    "ver_antes": "q_n=\\big(w_{\\mathrm{TDD}}+\\theta_T+\\theta_n\\big)\\left(\\frac{V_{dc}\\,g_n}{2\\,I_{nom}}\\right)^{2}",
-   "ver_despues": "q_n=\\big(1+\\theta_T+\\theta_n\\big)\\left(\\frac{V_{dc}\\,g_n}{2\\,I_{nom}}\\right)^{2}"
+   "ver_despues": "q_n=\\big(1+\\theta_T+\\theta_n\\big)\\left(\\frac{V_{dc}\\,g_n}{2\\,I_{nom}}\\right)^{2}",
+   "sin_old": true
   },
   {
    "id": "V3",
@@ -701,7 +707,8 @@
    "original": "SV-GDPWM",
    "propuesta": "DPWM",
    "nota": "Son 21 apariciones en texto, captions, tabla, abstract y conclusiones; se cambian todas. Las figuras 6, 7 y 8 tambien dicen SV-GDPWM en sus rotulos: esas las cambias tu en las figuras.",
-   "opciones": []
+   "opciones": [],
+   "global": true
   },
   {
    "id": "VI6",
@@ -716,7 +723,8 @@
    "original": "and exceed 10~W at full current",
    "propuesta": "",
    "nota": "Queda: \"whereas those of the carriers grow with the current (Fig. 7(f),(g))\".",
-   "opciones": []
+   "opciones": [],
+   "sin_old": true
   },
   {
    "id": "VI7",
@@ -791,7 +799,8 @@
    "original": "With $d = 19$ pulses per half-cycle, that is 950~Hz per device, the resulting\npattern",
    "propuesta": "The resulting pattern",
    "nota": "Si apruebas C4 (conclusiones nuevas), C1 a C3 quedan incluidos y no hace falta responderlos.",
-   "opciones": []
+   "opciones": [],
+   "sin_old": true
   },
   {
    "id": "C2",
@@ -806,7 +815,8 @@
    "original": "and the OPP also conducts less\nover most of the range.",
    "propuesta": "and the conduction losses of the OPP are also lower over most of the range.",
    "opciones": [],
-   "nota": ""
+   "nota": "",
+   "sin_old": true
   },
   {
    "id": "C3",

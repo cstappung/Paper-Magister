@@ -1,0 +1,412 @@
+RESPUESTAS - Ronda 1 - Revision del PDF anotado a mano (v2: con tu PPT y el paper de la DPWM)
+Generado: 3/12/2026, 2:28:31 a.m.
+Respondidas: 49 de 49
+
+[A1] Abstract -- APLICAR
+  Tu comentario: Amarillo, "Abreviar y dejar solo lo importante".
+
+[A2] Abstract -- APLICAR
+  Tu comentario: Amarillo, "Solo dar experimental".
+
+[A3] Abstract -- APLICAR
+  Tu comentario: Rojo, "Mejorar", con una X.
+
+[I1] Introduction -- APLICAR
+  Tu comentario: "Raro el conector" (los dos puntos despues de [5]).
+
+[I2] Introduction -- APLICAR
+  Tu comentario: "Buscar otra forma de referirse a S1 S4, aun no se definen; mejor algun termino mas general".
+
+[I3] Introduction -- APLICAR
+  Tu comentario: "Ver si conviene mencionarlo" (el "1 kHz").
+
+[I4] Introduction -- ENTENDIDO, OK
+  Tu comentario: "Verificar citas" en [9]-[11] (SHE, mitigacion, compensacion).
+
+[I5] Introduction -- APLICAR
+  Tu comentario: "Se menciona de la nada el LCL".
+
+[I6] Introduction -- APLICAR
+  Tu comentario: "Bien, pero podria ser mas breve" (parrafo del OPP generalizado).
+
+[I7] Introduction -- APLICAR
+  Tu comentario: "Todos usan IGCT?"
+
+[I8] Introduction -- ENTENDIDO, OK
+  Tu comentario: "Bien! Falta revisar citas" (parrafo de OPP con red distorsionada).
+
+[I9] Introduction -- EXPLICAME MAS
+  Tu comentario: "Verificar esto" (MP3C modifica un patron precalculado en lazo cerrado).
+  Comentario: Como funciona este loop y todo por favor, a ver si vale ponerlo
+
+[II1] II. Multipolar Harmonic Formulation -- APLICAR
+  Tu comentario: "No me convence como esta redactado, y mal eso ':'".
+
+[II2] II-A. Choice of Symmetry -- APLICAR
+  Tu comentario: "Revisar esto, si es cierto y porque".
+
+[II3] II-C. Linear Level Constraints -- APLICAR
+  Tu comentario: "Tal vez esto no va aqui, es mas de implementacion".
+
+[II4] II-D. LCL Filter -- APLICAR
+  Tu comentario: "Ver si lo quitamos" (19 y 23 cerca de la resonancia).
+
+[III1] III-A. Conduction Losses -- APLICAR
+  Tu comentario: Rojo, "Creo que esto sobra".
+
+[III2] III-A. Conduction Losses -- APLICAR
+  Tu comentario: "En realidad tambien puede ser al reves" y "No tiene que ver con multipolar; es |.| porque no se sabe cual va primero, gamma_i o gamma_i+d".
+
+[III3] III-A. Conduction Losses -- APLICAR
+  Tu comentario: "Revisar formulacion. Dejar mejor sin la primitiva".
+
+[III4] III-B. Switching Losses -- APLICAR
+  Tu comentario: "Falta mencionar que es por el dead time, y es mas que un if".
+
+[III5] III-B. Switching Losses -- APLICAR
+  Tu comentario: "Revisar si es necesario dar tanto detalle".
+
+[IV1] IV-B. Control and Pattern Generation -- APLICAR
+  Tu comentario: "No es mejor sample rate?"
+
+[IV2] IV-B. Control and Pattern Generation -- APLICAR
+  Tu comentario: "Creo que este parrafo sobra" (continuidad de la LUT).
+
+[V1] V. Real-Time Implementation -- APLICAR
+  Tu comentario: "block" tachado y la frase de la LUT tachada.
+
+[V2] V-B. TDD Term -- APLICAR
+  Tu comentario: w_TDD encerrado, "Mejor sacarlo, es = 1"; "Quiero revisar estas constantes".
+
+[V3] V-B. TDD Term -- RESPONDER
+  Tu comentario: Amarillo bajo la suma de (12): "n in N, n >= 5", sin comentario.
+  Comentario: ESo, decir N_h con n distinto de 1, algo un poco mas formal
+
+[V4] V-B. TDD Term -- APLICAR
+  Tu comentario: "Creo que podria ser mas breve" (armonicos sobre el 49).
+
+[V5] V-C. Loss Terms -- APLICAR
+  Tu comentario: "Aqui igual hay que mejorar esta formulacion" en (14) y "Tengo un PPT con las formulas que me gustan, para esto pidemelas" en (15)-(19).
+
+[V6] V-D. Local Quadratic Problem -- APLICAR
+  Tu comentario: "c puede ir dentro de B?" y "Se pueden sacar todos los 1/2?"
+
+[V7] V-D. Local Quadratic Problem -- APLICAR
+  Tu comentario: Rojo, "Considero mejor sacar" (W definida positiva, margen 0.91).
+  Comentario: Si creo que sacaria eso de los aportes, porque me comprometo a una demostracion extra, mejor dejar lo necesario.
+    
+
+[V8] V-D. Local Quadratic Problem -- ENTENDIDO, OK
+  Tu comentario: Azul, "Genial esto, solo revisar que estamos bien".
+  Comentario: Lo que si, lo que esta en azul arriba de eso quiero sacarlo, ve si hay que cambiar algo al sacarlo.
+
+[V9] V-E. Constraint Handling -- APLICAR
+  Tu comentario: "Ayudame a entender esto, a ver si lo cambiamos un poco o no" (KKT).
+
+[V10] V-E. Constraint Handling -- APLICAR
+  Tu comentario: "Explicar, a ver si lo cambiamos" (fundamental, Schur, Newton).
+
+[V11] V-E. Constraint Handling -- APLICAR
+  Tu comentario: "Expliquemos esto mas simple, como que son bounds y proyecciones euclidianas".
+
+[VI1] VI. Results (intro) -- APLICAR
+  Tu comentario: Rojo, "Sacar".
+
+[VI2] VI-A. Experimental Setup -- APLICAR
+  Tu comentario: "Falta el modelo" (flecha entre "phase leg" e "is built").
+
+[VI3] VI-C. Harmonic Compliance -- APLICAR
+  Tu comentario: "Resumir un poco".
+
+[VI4] VI-C. Harmonic Compliance -- APLICAR
+  Tu comentario: Rojo, "No se si es necesario esto; el 0.4 % podria estar en otra parte".
+
+[VI5] VI-D. Loss Comparison -- APLICAR
+  Tu comentario: "No es space vector, es [suavizada?] con un metodo de inyeccion de 6o armonico. Pideme el paper para la cita".
+  Comentario: Mira me gustaria que lo llames SV-GDPWM y expliques que en el fondo es una adaptacion del que propone el paper, pero generealizado por mi, por eso el SV que le agregue yo.
+
+[VI11] VI-D. Loss Comparison -- NO CAMBIAR
+  Tu comentario: "No es space vector..." (mismo comentario de VI5).
+
+[VI6] VI-D. Loss Comparison -- APLICAR
+  Tu comentario: Rojo en "and exceed 10 W at full current", sin comentario.
+
+[VI7] VI-D. Loss Comparison -- PROPONER OTRA COSA
+  Tu comentario: "Necesito esto mas concreto, mas como una victoria".
+  Comentario: Esta bien pero mejor no poner eso de los 2.5 W a ID 15 y poner que en vez de menos del predicho, di algo con un offset de perdidas que se explicara mas adelante.
+
+[VI8] VI-D. Loss Comparison -- APLICAR
+  Tu comentario: Amarillo "Tal vez no poner" (rizado medido); rojo "Juntar esto con lo anterior"; azul "Sacar esto" (el problema off-line no lo restringe).
+
+[VI9] VI-D. Loss Comparison -- APLICAR
+  Tu comentario: "Creo que esta tabla sobra, porque ya se ve en los graficos".
+
+[VI10] VI-E. Harmonic Compensation -- APLICAR
+  Tu comentario: "Tal vez poner como un 6.3 % extra o algo que resalte el 6.3 %".
+
+[C1] VII. Conclusions -- APLICAR
+  Tu comentario: Rojo, "Sacar lo rojo".
+
+[C2] VII. Conclusions -- APLICAR
+  Tu comentario: "Esta mal: conducen igual, pero con menos perdidas".
+
+[C3] VII. Conclusions -- PROPONER OTRA COSA
+  Tu comentario: Rojo en "that a carrier-based scheme cannot access" con "Si pueden; OPP clasico no"; azul "Sacar, creo yo".
+  Comentario: Creo que deberias decir que OPP clasico no puede acceder, mas que no lo usa.
+
+[C4] VII. Conclusions -- PROPONER OTRA COSA
+  Tu comentario: "Conclusion: en general le falta enfasis a que realmente se cumplen los aportes; quiero que deje en grande este trabajo".
+  Comentario: Esta bien la propuesta, pero dices 34% menos que PWM, supongo que es lo simulado, pero tienes que entender que los datos que importan para la conclusion son los experimentales. y no me convence del todo esta conclusion tipo listado primero segundo tercero cuarto.
+
+=== DATOS PARA CLAUDE (no editar debajo de esta linea) ===
+{
+ "ronda": 1,
+ "generado": "2026-12-03T05:28:31.837Z",
+ "respuestas": {
+  "A1": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "A2": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "A3": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I1": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I2": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I3": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I4": {
+   "estado": "ok",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I5": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I6": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I7": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I8": {
+   "estado": "ok",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "I9": {
+   "estado": "explica",
+   "opcion": 0,
+   "comentario": "Como funciona este loop y todo por favor, a ver si vale ponerlo"
+  },
+  "II1": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "II2": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "II3": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "II4": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "III1": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "III2": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "III3": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "III4": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "III5": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "IV1": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "IV2": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V1": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V2": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V3": {
+   "estado": "responder",
+   "opcion": 0,
+   "comentario": "ESo, decir N_h con n distinto de 1, algo un poco mas formal"
+  },
+  "V4": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V5": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V6": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V7": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": "Si creo que sacaria eso de los aportes, porque me comprometo a una demostracion extra, mejor dejar lo necesario.\n"
+  },
+  "V8": {
+   "estado": "ok",
+   "opcion": 0,
+   "comentario": "Lo que si, lo que esta en azul arriba de eso quiero sacarlo, ve si hay que cambiar algo al sacarlo."
+  },
+  "V9": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V10": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "V11": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI1": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI2": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI3": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI4": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI5": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": "Mira me gustaria que lo llames SV-GDPWM y expliques que en el fondo es una adaptacion del que propone el paper, pero generealizado por mi, por eso el SV que le agregue yo."
+  },
+  "VI11": {
+   "estado": "no",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI6": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI7": {
+   "estado": "otra",
+   "opcion": 0,
+   "comentario": "Esta bien pero mejor no poner eso de los 2.5 W a ID 15 y poner que en vez de menos del predicho, di algo con un offset de perdidas que se explicara mas adelante."
+  },
+  "VI8": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI9": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "VI10": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "C1": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "C2": {
+   "estado": "aplicar",
+   "opcion": 0,
+   "comentario": ""
+  },
+  "C3": {
+   "estado": "otra",
+   "opcion": 0,
+   "comentario": "Creo que deberias decir que OPP clasico no puede acceder, mas que no lo usa."
+  },
+  "C4": {
+   "estado": "otra",
+   "opcion": 0,
+   "comentario": "Esta bien la propuesta, pero dices 34% menos que PWM, supongo que es lo simulado, pero tienes que entender que los datos que importan para la conclusion son los experimentales. y no me convence del todo esta conclusion tipo listado primero segundo tercero cuarto."
+  }
+ }
+}
