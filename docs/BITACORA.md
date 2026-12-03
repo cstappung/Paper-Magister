@@ -702,3 +702,17 @@ responde. (Agregada a CLAUDE.md.)
   igual de repartidas.
 - Pendientes: tiempo de ejecucion RT; rotulos de figuras (OPP -> RT-OPP,
   "Current phase", M = 0.91); bibliografia; revista y clase journal.
+
+### Prueba con la plantilla IEEE Transactions (journal)
+
+- `main_final_tem.tex`: copia de `MAIN_FINAL.tex` con
+  `\documentclass[lettersize,journal]{IEEEtran}`, autores con `\thanks`
+  (afiliacion; financiamiento pendiente), `\markboth` (revista pendiente),
+  `\IEEEPARstart` y dos `IEEEbiography` de relleno con recuadro de foto.
+  Se mantiene sincronizarla a mano si se adopta; si no, borrarla.
+- Resultado: 13 paginas igual que la version conferencia (ambas carta).
+  El cuerpo queda ~1/3 de columna mas corto (en conferencia la pagina 13
+  parte en la ref. [15]; en journal en la [27]), pero las biografias con
+  foto ocupan ese espacio. Figuras en las mismas paginas, sin overfull.
+- El IEEEtran.cls de la plantilla (V1.8b, 2023) solo cambia el tamano del
+  titulo (18 pt); en el repo se dejo el cls actual.
