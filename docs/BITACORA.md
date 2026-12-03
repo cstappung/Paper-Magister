@@ -748,3 +748,8 @@ responde. (Agregada a CLAUDE.md.)
 - Resultado: 12 paginas, sin overfull; la ultima pagina empieza en la ref. [9]
   (antes [4]), unas 15 lineas menos. Con los \old visibles compila (16).
 - `aplicar.py`: un \caption viejo va como comentario (% ANTES), no en \old.
+- `main_final_tem.tex` regenerado desde el `MAIN_FINAL.tex` vigente (mismo
+  parche: clase journal, autores, \markboth, \IEEEPARstart, biografias):
+  12 paginas, sin overfull, la ultima empieza en la ref. [20] y lleva las
+  biografias. Para regenerarlo: `diff -u` entre el MAIN_FINAL del commit
+  anterior y main_final_tem, y `patch` sobre el MAIN_FINAL nuevo.
