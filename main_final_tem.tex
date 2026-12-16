@@ -177,6 +177,8 @@ loss minimization, IEEE~519
 real-time optimization, sequential
 quadratic programming, grid harmonic distortion.
 \end{IEEEkeywords}
+\upd{Keywords: falta una coma despues de IEEE~519.}
+\sug{loss minimization, IEEE~519, real-time optimization, \ldots}
 %\upd{Agregar keywords: real-time optimization, Gauss--Newton, sequential
 %quadratic programming, grid harmonic distortion.}
 %\sug{Optimal pulse pattern, multipolar modulation, T-Type converter, virtual
@@ -285,6 +287,7 @@ The contributions of this work are the following:
     \item An analytical conduction and switching loss model for the
     three-level T-Type with SiC devices, expressed directly as a function of the virtual angles and therefore continuous and differentiable.
     \item A real-time refinement of the OPP based on a sequential quadratic program with one Gauss-Newton iteration per update, whose objective combines the current TDD and the losses.
+    \upd{Gauss-Newton con guion; en el resto del texto va con raya: Gauss--Newton.}
     % Punto nuevo: depende de los resultados experimentales, que aun faltan.
     \item The experimental validation of the complete scheme, off-line
     patterns and online refinement, on a 10~kW, 750~V grid-connected SiC
@@ -365,8 +368,8 @@ the following inequalities, which act directly on the angles, are proposed:
             &&\forall i = 1,\dots,d-1\\
         \gamma_{i} &\leq \gamma_{i+d+1} - \pi
             &&\forall i = 1,\dots,d-1
-    \end{align}
-    \label{eq:niveles}
+    \end{align}%
+    \label{eq:niveles}%
 \end{subequations}
 where $d$ is the number of pulses per half-cycle. The first prevents the maximum level
 from being exceeded and the second the minimum level, so that the feasible set is
@@ -631,8 +634,8 @@ point $(M,\varphi)$ is formulated as
         & I_{n}(\gv) \leq I_{n}^{\text{lim}} &&\hspace{-14mm}\forall n \leq 50\\
         %& I_{C,n}(\gv) \leq 2\pct\,I_{nom} &&\hspace{-14mm}\forall n \leq 80\\
         & \left\|\gv(M)-\gv(M-\Delta M)\right\|_{\infty} \leq \Delta\gamma_{\max}
-    \end{align}
-    \label{eq:opp_propuesto}
+    \end{align}%
+    \label{eq:opp_propuesto}%
 \end{subequations}
 
 The equalities fix the amplitude and the phase of the fundamental. The level
@@ -852,6 +855,8 @@ listed in Table~\ref{tab:rt_param}.
 % numeracion de las figuras.
 \begin{figure}[!t]
     \refstepcounter{algcount}\label{alg:rtopp}
+    \upd{El Algoritmo 1 sigue con la barrera y la fraccion a la frontera, que ya no estan en el parrafo Angles (V11) ni en la Tabla de parametros ($\mu_B$, $\tau_B$). El codigo usa barrera + fraccion a la frontera + proyecciones; propongo dejar el algoritmo como el texto.}
+    \sug{Paso ``build $\mathbf{W}$, $\mathbf{r}$'': borrar ``plus the barrier terms''. Paso ``limit $\Delta\gv$'': dejar ``limit $\Delta\gv$ to the trust region''. Paso ``$\gv \leftarrow \gv+\Delta\gv$'': agregar ``and project onto the angle constraints''.}
     \hrule\smallskip
     \noindent\textbf{Algorithm~\thealgcount:} Real-time OPP refinement
     \smallskip\hrule\smallskip
@@ -1227,7 +1232,7 @@ operations.}
 \end{figure}
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{figuras/Vis_lut/G_raster_sw.png}
+    \includegraphics[width=\textwidth]{figuras/Vis_lut/G_raster_sw2_compact.png}
     \caption{(a) Pulse pattern over the grid angle for each $\varphi$ of the table; (b) pattern at $M = 0.87$ and $\varphi = 0^\circ$; (c) switching events per $15^\circ$ of grid angle; (d) switching angles versus $M$ at $\varphi = 0^\circ$. Solid and dotted lines: current peaks and zero crossings.}
     \label{fig:patron_pulsos}
     % Figs. 5 y 6 en un mismo flotante: con la Fig. 5 nueva (mas baja) caben
@@ -1247,6 +1252,8 @@ The step of \eqref{eq:rt_fo} relies on the linearized model
 \eqref{eq:rt_lin}, so a pattern that meets the harmonic limits in that
 model may violate them in the exact spectrum. Each constraint is therefore
 handled according to its nature, without projections.
+\upd{``without projections'' contradice el parrafo Angles, que aplica proyecciones alternadas.}
+\sug{Each constraint is therefore handled according to its nature.}
 
 \textit{Harmonic limits and TDD:} the IEEE~519 limit of each harmonic and
 the TDD limit enter the OF through the weights $\theta_n$ and $\theta_T$
@@ -1419,13 +1426,13 @@ $M=0.91$ (la LUT dice 0.83--0.9).}
 % va a dos columnas para que los pulsos se distingan.
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\linewidth]{figuras/comparacion_opp_gdpwm_sinplecs/comparacion_opp_gdpwm_sinplecs.png}
+    \includegraphics[width=\linewidth]{figuras/comparacion_opp_gdpwm_sinplecs_comp/comparacion_opp_gdpwm_sinplecs.png}
     \caption{Total losses of the RT-OPP and SV-GDPWM: model (a)--(d) and
     measurements (e)--(h).}
     \label{fig:comp_gdpwm}
     % dos figuras en un mismo flotante para que compartan pagina
     \vspace{2mm}
-    \includegraphics[width=\linewidth]{figuras/comparacion_opp_pwm_sinplecs/comparacion_opp_pwm_sinplecs.png}
+    \includegraphics[width=\linewidth]{figuras/comparacion_opp_pwm_sinplecs_comp/comparacion_opp_pwm_sinplecs.png}
     \caption{Total losses of the RT-OPP and PWM: model (a)--(d) and
     measurements (e)--(h).}
     \label{fig:comp_pwm}
@@ -1874,10 +1881,14 @@ doi: 10.3390/en11010113.
 % Overleaf.
 \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Figures/Carlos_Stappung.pdf}}]
 {Carlos Stappung} received the B.Sc.(Eng.) in electrical engineering in 2025 from the Pontificia Universidad Cat\'olica de Chile, Santiago, Chile, where he is currently working toward his MsC degree. Since 2024, he has been with the Power and Energy Conversion Laboratory, Pontificia Universidad Cat\'olica de Chile. His current research interests include optimized modulation in three level converters for PV and BESS applications.
+\upd{Erratas: falta ``degree'', MsC, three level.}
+\sug{received the B.Sc.\ (Eng.) degree in electrical engineering in 2025 [\ldots] working toward the M.Sc.\ degree. [\ldots] in three-level converters for PV and BESS applications.}
 \end{IEEEbiography}
 \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Figures/Javier_Pereda.pdf}}]
 {Javier Pereda}
 (S'09--M'14--SM'23) received the B.Sc. (Eng.) degree with highest honors in electrical engineering in 2009, and the M.Sc. and Ph.D. degrees in electrical engineering in 2013, all from Pontificia Universidad Cat\'olica de Chile, Santiago, Chile. In 2013, he joined the Electrical Department, Pontificia Universidad Cat\'olica de Chile, where he is currently an Associate Professor. From 2014 to 2016, he was an Associate Research with the Control and Power Group, Department of Electrical and Electronic Engineering, Imperial College London, U.K. He is an Associate Research of the UC Energy Research Center, Chile, and the Solar Energy Research Center (SERC Chile). He is the Principal Investigator of the Electric Vehicle Laboratory and the Power and Energy Conversion Laboratory (PEClab), Pontificia Universidad Cat\'olica de Chile. His research interests include power electronics and control applied to electric vehicles, energy storage, ac and dc electric networks, renewable energy, multilevel converters, industrial applications, and motor drives.
+\upd{Erratas: ``Associate Research'' (dos veces) y nombre del departamento.}
+\sug{he joined the Department of Electrical Engineering, [\ldots] he was an Associate Researcher with [\ldots] He is an Associate Researcher of the UC Energy Research Center}
 \end{IEEEbiography}
 
 \end{document}

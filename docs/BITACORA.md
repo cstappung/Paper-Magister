@@ -129,7 +129,7 @@ detalles.
 El autor pego su `.tex` local: era la version previa a la figura v4
 (`bff7560`) mas cambios propios de figuras, que se portaron a la version
 actual (no se subio tal cual porque habria revertido PR #9 y #12):
-- Fig. del patron: `figuras/Vis_lut/G_raster_sw.png`.
+- Fig. del patron: `figuras/Vis_lut/G_raster_sw2_compact.png`.
 - Fig. de perdidas: `figure*` con `figuras/resumen_3x4/resumen_3x4.png`.
 - Figura experimental nueva antes de la bibliografia
   (`figuras/experimental_1x4/experimental_1x4.png`, caption por escribir,
@@ -756,7 +756,7 @@ responde. (Agregada a CLAUDE.md.)
 
 ### Fig. 5 nueva y arreglo de la diagramacion (2026-12-03)
 
-- El autor cambio la Fig. 5 (`figuras/Vis_lut/G_raster_sw.png`, ahora
+- El autor cambio la Fig. 5 (`figuras/Vis_lut/G_raster_sw2_compact.png`, ahora
   10135x3426, mas baja). Se saco del PDF que compilo (pdfimages, sin
   perdida). El `G_raster_sw-export.svg` del repo es el de la version
   anterior: falta que el autor suba el nuevo.
@@ -809,3 +809,27 @@ responde. (Agregada a CLAUDE.md.)
   sobre `\\IEEEbiography` anula el `plus 1fil` que las empujaba al pie de la
   columna. Ahora siguen a las referencias en la columna izquierda de la p. 12
   y la de Pereda continua en la derecha (como en IEEE).
+
+## 2026-12-16 - Revision del PDF y .tex del autor (Latex_Paper_Revista.pdf)
+
+- El `main_final_tem.tex` del autor era igual al del repo salvo tres rutas de
+  figuras de Overleaf. Se movieron en el repo (mismos pixeles):
+  `figuras/Vis_lut/G_raster_sw2_compact.png` (+ su svg, que sigue siendo el
+  de la version anterior), `figuras/comparacion_opp_{gdpwm,pwm}_sinplecs_comp/`.
+  `MAIN_FINAL.tex` apunta a las mismas rutas.
+- Cifras del texto (41.9 / 47.9 / 36.0 / 11.4 %, etc.) y diagramacion: OK.
+- Arreglo de marcado (no es texto): `%` tras `\end{align}` y `\label` en los
+  dos `subequations`; el salto de linea metia un espacio antes de "where d
+  is..." (3.7 pt de sangria).
+- Propuestas con `\upd`/`\sug` (ambos archivos salvo biografias, solo en la
+  journal): coma en keywords tras IEEE~519; "Gauss--Newton" en la
+  contribucion; Algoritmo 1 todavia con barrera y fraccion a la frontera
+  (el parrafo Angles reescrito y la tabla de parametros ya no las tienen;
+  el codigo usa barrera + fraccion + proyecciones); "without projections"
+  contradice el parrafo Angles; erratas de las biografias.
+- Pendiente del autor (figuras): la Fig. 4 de su Overleaf es el
+  `setup-export.png` viejo (subindices rotos "P in", "S 2"): subir el del
+  repo. Fig. 5: "Current phase" y M hasta 0.91 (upd ya existente). Simbolo
+  del angulo de red: theta en Fig. 2 y texto, mu en Fig. 5. Fig. 3 dice
+  "Load Angle phi(P*,Q*)", el texto "current displacement angle". Fig. 7:
+  leyendas PD-PWM / OPP / GDPWM (texto: PWM, RT-OPP, SV-GDPWM).
