@@ -157,6 +157,8 @@ loss minimization, IEEE~519
 real-time optimization, sequential
 quadratic programming, grid harmonic distortion.
 \end{IEEEkeywords}
+\upd{Keywords: falta una coma despues de IEEE~519.}
+\sug{loss minimization, IEEE~519, real-time optimization, \ldots}
 %\upd{Agregar keywords: real-time optimization, Gauss--Newton, sequential
 %quadratic programming, grid harmonic distortion.}
 %\sug{Optimal pulse pattern, multipolar modulation, T-Type converter, virtual
@@ -265,6 +267,7 @@ The contributions of this work are the following:
     \item An analytical conduction and switching loss model for the
     three-level T-Type with SiC devices, expressed directly as a function of the virtual angles and therefore continuous and differentiable.
     \item A real-time refinement of the OPP based on a sequential quadratic program with one Gauss-Newton iteration per update, whose objective combines the current TDD and the losses.
+    \upd{Gauss-Newton con guion; en el resto del texto va con raya: Gauss--Newton.}
     % Punto nuevo: depende de los resultados experimentales, que aun faltan.
     \item The experimental validation of the complete scheme, off-line
     patterns and online refinement, on a 10~kW, 750~V grid-connected SiC
@@ -345,8 +348,8 @@ the following inequalities, which act directly on the angles, are proposed:
             &&\forall i = 1,\dots,d-1\\
         \gamma_{i} &\leq \gamma_{i+d+1} - \pi
             &&\forall i = 1,\dots,d-1
-    \end{align}
-    \label{eq:niveles}
+    \end{align}%
+    \label{eq:niveles}%
 \end{subequations}
 where $d$ is the number of pulses per half-cycle. The first prevents the maximum level
 from being exceeded and the second the minimum level, so that the feasible set is
@@ -607,8 +610,8 @@ point $(M,\varphi)$ is formulated as
         & I_{n}(\gv) \leq I_{n}^{\text{lim}} &&\hspace{-14mm}\forall n \leq 50\\
         %& I_{C,n}(\gv) \leq 2\pct\,I_{nom} &&\hspace{-14mm}\forall n \leq 80\\
         & \left\|\gv(M)-\gv(M-\Delta M)\right\|_{\infty} \leq \Delta\gamma_{\max}
-    \end{align}
-    \label{eq:opp_propuesto}
+    \end{align}%
+    \label{eq:opp_propuesto}%
 \end{subequations}
 
 The equalities fix the amplitude and the phase of the fundamental. The level
@@ -828,6 +831,8 @@ listed in Table~\ref{tab:rt_param}.
 % numeracion de las figuras.
 \begin{figure}[!t]
     \refstepcounter{algcount}\label{alg:rtopp}
+    \upd{El Algoritmo 1 sigue con la barrera y la fraccion a la frontera, que ya no estan en el parrafo Angles (V11) ni en la Tabla de parametros ($\mu_B$, $\tau_B$). El codigo usa barrera + fraccion a la frontera + proyecciones; propongo dejar el algoritmo como el texto.}
+    \sug{Paso ``build $\mathbf{W}$, $\mathbf{r}$'': borrar ``plus the barrier terms''. Paso ``limit $\Delta\gv$'': dejar ``limit $\Delta\gv$ to the trust region''. Paso ``$\gv \leftarrow \gv+\Delta\gv$'': agregar ``and project onto the angle constraints''.}
     \hrule\smallskip
     \noindent\textbf{Algorithm~\thealgcount:} Real-time OPP refinement
     \smallskip\hrule\smallskip
@@ -1223,6 +1228,8 @@ The step of \eqref{eq:rt_fo} relies on the linearized model
 \eqref{eq:rt_lin}, so a pattern that meets the harmonic limits in that
 model may violate them in the exact spectrum. Each constraint is therefore
 handled according to its nature, without projections.
+\upd{``without projections'' contradice el parrafo Angles, que aplica proyecciones alternadas.}
+\sug{Each constraint is therefore handled according to its nature.}
 
 \textit{Harmonic limits and TDD:} the IEEE~519 limit of each harmonic and
 the TDD limit enter the OF through the weights $\theta_n$ and $\theta_T$
